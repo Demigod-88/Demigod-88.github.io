@@ -109,7 +109,6 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
           {project.scope.map((item, i) => <li key={item} className="flex items-baseline gap-2 rounded-md border border-white/10 bg-white/4 p-2"><span className="font-mono text-[var(--ink)]">0{i+1}</span>{item}</li>)}
         </ul>
         {project.tools.length > 0 && <><h3 className="mt-5 font-mono text-sm font-medium text-[#e0d0fb]">Technologies</h3><div className="mt-2 flex flex-wrap gap-2">{project.tools.map(tool => <span className="rounded-full border border-[#514068] px-2.5 py-1 text-sm text-[#d9cdeb]" key={tool}>{tool}</span>)}</div></>}
-        <p className="mt-6 text-sm text-[#c7bfd6]"></p>
       </div>
     </div>
   </dialog>
