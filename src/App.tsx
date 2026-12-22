@@ -109,7 +109,7 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
           {project.scope.map((item, i) => <li key={item} className="flex items-baseline gap-2 rounded-md border border-white/10 bg-white/4 p-2"><span className="font-mono text-[var(--ink)]">0{i+1}</span>{item}</li>)}
         </ul>
         {project.tools.length > 0 && <><h3 className="mt-5 font-mono text-sm font-medium text-[#e0d0fb]">Technologies</h3><div className="mt-2 flex flex-wrap gap-2">{project.tools.map(tool => <span className="rounded-full border border-[#514068] px-2.5 py-1 text-sm text-[#d9cdeb]" key={tool}>{tool}</span>)}</div></>}
-        <p className="mt-6 text-sm text-[#c7bfd6]">This is a simulated portfolio project. Its status reflects the current project register.</p>
+        <p className="mt-6 text-sm text-[#c7bfd6]"></p>
       </div>
     </div>
   </dialog>
@@ -219,7 +219,7 @@ export default function App() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[740px] lg:scale-[1.03]">
-            <div className="absolute top-[5%] right-1.5 flex items-center gap-2 rounded-full border border-[#28504e] bg-[#0d2026]/90 px-2.5 py-1 font-mono text-xs text-[#8ff4df] sm:right-3"><span className="size-1.5 rounded-full bg-[#67ebd0] shadow-[0_0_8px_#66ffdc]"/> PIPELINE SIMULATION</div>
+            <div className="absolute top-[5%] right-1.5 flex items-center gap-2 rounded-full border border-[#28504e] bg-[#0d2026]/90 px-2.5 py-1 font-mono text-xs text-[#8ff4df] sm:right-3"><span className="size-1.5 rounded-full bg-[#67ebd0] shadow-[0_0_8px_#66ffdc]"/> DATA PIPELINE</div>
             <PipelineArt playing={pipelinePlaying}/>
             <div aria-hidden="true" className="-mt-[5%] mb-3 flex justify-around gap-1 font-mono text-xs text-[#d1baf2] lg:hidden"><span>01 / Raw data</span><span>02 / Process</span><span className="text-[#8ff2e0]">03 / Insights</span></div>
             <div className="flex justify-end lg:absolute lg:right-2 lg:bottom-0">
@@ -237,7 +237,7 @@ export default function App() {
           <div>
             <p className={`${kicker} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 01 / Selected work</p>
             <h2 id="projects-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">The Project Library</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore six simulated data engineering projects, their scope, status and technologies.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore six data engineering projects, their scope, status and technologies.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span aria-live="polite" className="font-mono text-xs tracking-widest text-[#baa9d2]">{String(visible.length).padStart(2, '0')} PROJECTS</span>
@@ -292,7 +292,7 @@ export default function App() {
       </section>
     </main>
     <footer className="border-t border-[#292235]">
-      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#bfb5d0]`}><span>Hubert Nkrumah · Data Engineering</span><span>Built around real work and clearly labelled project plans</span></div>
+      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#bfb5d0]`}><span>Hubert Nkrumah · Data Engineering</span><span>Engineering, operations and data</span></div>
     </footer>
     {scrolled && <a href="#top" aria-label="Back to top" className="fixed right-4 bottom-4 z-20 grid size-12 place-items-center rounded-xl border border-[#7652ad] bg-[#211539]/95 text-[#e7d3ff] shadow-lg backdrop-blur transition hover:bg-[#3c2464] sm:right-7 sm:bottom-7"><Icon name="up"/></a>}
     {project && <ProjectDialog project={project} close={() => {
