@@ -4,6 +4,7 @@ import { ParticleArt, PipelineArt } from './Artwork'
 import { projects } from './projects'
 import type { Project } from './projects'
 import SkillsGalaxy from './SkillsGalaxy'
+import { experience } from './experience'
 
 const iconPaths = {
   down: 'm6 9 6 6 6-6', arrow: 'M4 12h15m-6-6 6 6-6 6', out: 'M6 18 18 6M8 6h10v10',
@@ -103,13 +104,12 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
         <p className={`${kicker} mb-3 text-[var(--ink)]`}>{project.status} / Case study preview</p>
         <h2 id="chapter-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h2>
         <p className="mt-4 leading-relaxed text-[#c7bfd6]">{project.description}</p>
-        <h3 className="mt-6 font-mono text-sm font-medium text-[#e0d0fb]">Pipeline stages</h3>
-        <ol className="mt-2 grid grid-cols-1 gap-2 text-sm text-[#c7bfd6] min-[390px]:grid-cols-2">
-          {project.flow.map((stage, i) => <li key={stage} className="flex items-baseline gap-2 rounded-md border border-white/10 bg-white/4 p-2"><span className="font-mono text-[var(--ink)]">0{i+1}</span>{stage}</li>)}
-        </ol>
-        <div className="mt-4 flex flex-wrap gap-2">{project.tools.map(tool => <span className="rounded-full border border-[#514068] px-2.5 py-1 text-sm text-[#d9cdeb]" key={tool}>{tool}</span>)}</div>
-        {'repository' in project ? <a href={project.repository} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--ink)] underline-offset-4 hover:underline">Find Atlas on GitHub <Icon name="out" size={15}/></a>
-          : <p className="mt-6 text-sm text-[#c7bfd6]">Repository not published yet.</p>}
+        <h3 className="mt-6 font-mono text-sm font-medium text-[#e0d0fb]">Project scope</h3>
+        <ul className="mt-2 grid grid-cols-1 gap-2 text-sm text-[#c7bfd6] min-[390px]:grid-cols-2">
+          {project.scope.map((item, i) => <li key={item} className="flex items-baseline gap-2 rounded-md border border-white/10 bg-white/4 p-2"><span className="font-mono text-[var(--ink)]">0{i+1}</span>{item}</li>)}
+        </ul>
+        {project.tools.length > 0 && <><h3 className="mt-5 font-mono text-sm font-medium text-[#e0d0fb]">Technologies</h3><div className="mt-2 flex flex-wrap gap-2">{project.tools.map(tool => <span className="rounded-full border border-[#514068] px-2.5 py-1 text-sm text-[#d9cdeb]" key={tool}>{tool}</span>)}</div></>}
+        <p className="mt-6 text-sm text-[#c7bfd6]">This is a simulated portfolio project. Its status reflects the current project register.</p>
       </div>
     </div>
   </dialog>
@@ -126,7 +126,7 @@ export default function App() {
   const section = useRef<HTMLElement>(null)
   const bookTrigger = useRef<HTMLElement | null>(null)
   const visible = filter === 'All projects' ? projects : projects.filter(item => item.status === filter)
-  const filters = ['All projects', 'Live', 'In progress', 'Planned']
+  const filters = ['All projects', 'In progress', 'Pending']
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 420)
@@ -210,9 +210,9 @@ export default function App() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,#ab80ef60_.7px,transparent_1px)] bg-[size:20px_20px] opacity-35 [mask-image:linear-gradient(90deg,transparent_10%,#000_58%,transparent_100%)]"/>
         <div className={`${container} grid min-h-[485px] items-center gap-5 pt-12 pb-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-0 lg:py-14`}>
           <div className="relative z-10">
-            <p className={`${kicker} inline-flex min-h-8 items-center gap-2 rounded-full border border-[#4b3566] bg-[#1c122c] px-3 text-[#d5b7ff]`}><span className="size-1.5 rounded-full bg-[#bb93ff] shadow-[0_0_9px_#c387ff]"/> Data engineering portfolio</p>
-            <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">From raw data<br/>to <span className="bg-[linear-gradient(100deg,#d0aaff_5%,#ae83ff_48%,#75efdb_105%)] bg-clip-text text-transparent">real insights.</span></h1>
-            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">I build data pipelines, models, and analytics systems that turn messy inputs into information people can use.</p>
+            <p className={`${kicker} inline-flex min-h-8 items-center gap-2 rounded-full border border-[#4b3566] bg-[#1c122c] px-3 text-[#d5b7ff]`}><span className="size-1.5 rounded-full bg-[#bb93ff] shadow-[0_0_9px_#c387ff]"/> Data Engineer · Analytics Engineer</p>
+            <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">Hubert<br/><span className="bg-[linear-gradient(100deg,#d0aaff_5%,#ae83ff_48%,#75efdb_105%)] bg-clip-text text-transparent">Nkrumah.</span></h1>
+            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">I am a Petrochemical Engineering graduate with experience in well engineering, fuel supply operations and technical problem-solving. I build dashboards, automate workflows and develop data engineering projects that turn operational data into useful decisions.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <MagneticLink href="#projects">Explore projects <Icon name="arrow" size={17}/></MagneticLink>
               <MagneticLink href="#about" secondary>About me</MagneticLink>
@@ -237,10 +237,10 @@ export default function App() {
           <div>
             <p className={`${kicker} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 01 / Selected work</p>
             <h2 id="projects-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">The Project Library</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Open a volume to see the idea, pipeline, and tools behind each project.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore six simulated data engineering projects, their scope, status and technologies.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <span aria-live="polite" className="font-mono text-xs tracking-widest text-[#baa9d2]">{String(visible.length).padStart(2, '0')} VOLUMES</span>
+            <span aria-live="polite" className="font-mono text-xs tracking-widest text-[#baa9d2]">{String(visible.length).padStart(2, '0')} PROJECTS</span>
             <div className="relative">
               <select aria-label="Filter projects by status" value={filter} onChange={e => setFilter(e.target.value)} className="min-h-11 cursor-pointer appearance-none rounded-lg border border-[#3a3049] bg-[#171220] py-2 pr-9 pl-3 text-sm text-[#e9def7] hover:border-[#a77ae3]">
                 {filters.map(item => <option key={item}>{item}</option>)}
@@ -257,12 +257,28 @@ export default function App() {
         </div>
       </section>
 
+      <section id="experience" aria-labelledby="experience-heading" className={`${container} scroll-mt-28 py-11 sm:py-13`}>
+        <div className="mb-6">
+          <p className={`${kicker} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 02 / Experience</p>
+          <h2 id="experience-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Where I’ve worked</h2>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Engineering, operations, analytics and technical enablement. The Tullow section includes eight operational and reporting projects.</p>
+        </div>
+        <div className="grid gap-3" data-reveal>
+          {experience.map(item => <article key={item.id} className="overflow-hidden rounded-xl border border-[#382b4a] bg-[linear-gradient(120deg,#171122,#100d19)] p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-display text-lg font-bold text-[#f3effb]">{item.role}</h3><p className="mt-1 text-sm text-[#c2b5d2]">{item.organisation}</p></div><span className="font-mono text-xs text-[#b9a8ce]">{item.period} · {item.type}</span></div>
+            <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[#c9c0d6]">{item.summary}</p>
+            <div className="mt-3 flex flex-wrap gap-2">{item.tools.map(tool => <span key={tool} className="rounded-full border border-[#514068] px-2.5 py-1 text-xs text-[#d9cdeb]">{tool}</span>)}</div>
+            {item.projects && <div className="mt-5"><h4 className="mb-3 font-mono text-xs tracking-[.16em] text-[#c9a9f5] uppercase">Tullow project portfolio · 08 projects</h4><div className="grid gap-2 md:grid-cols-2">{item.projects.map(project => <div key={project.title} className="rounded-lg border border-[#3b2d4e] bg-[#130f1e] p-3.5"><div className="flex items-start justify-between gap-3"><h5 className="font-semibold leading-snug text-[#f0e8fb]">{project.title}</h5><span className="shrink-0 rounded-full border border-[#28584f] bg-[#102722] px-2 py-0.5 font-mono text-[10px] text-[#8fe7d1]">{project.status}</span></div><p className="mt-2 text-sm leading-relaxed text-[#bdb2cd]">{project.summary}</p><div className="mt-3 flex flex-wrap gap-1.5">{project.tools.map(tool => <span key={tool} className="rounded border border-[#40334f] px-2 py-0.5 text-[11px] text-[#cbbbdc]">{tool}</span>)}</div></div>)}</div></div>}
+          </article>)}
+        </div>
+      </section>
+
       <SkillsGalaxy/>
 
       <section id="about" aria-labelledby="about-heading" className={`${container} scroll-mt-28 pb-12`}>
         <div data-reveal className="grid gap-7 rounded-2xl border border-[#382b4a] bg-[linear-gradient(125deg,#1a112a,#12101d)] p-6 sm:p-9 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div><p className={`${kicker} text-[#c6a5ff]`}>03 / About</p><h2 id="about-heading" className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Good data starts upstream.</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-[#c1b7d2]">I’m a data engineer focused on reliable pipelines, clear data models, and analytics that answer real questions. This portfolio follows each project from source data to the people who use it.</p></div>
+          <div><p className={`${kicker} text-[#c6a5ff]`}>04 / About</p><h2 id="about-heading" className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Good data starts upstream.</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-[#c1b7d2]">I’m Hubert Nkrumah, a Petrochemical Engineering graduate of KNUST. My experience spans well engineering, fuel supply operations, hydraulic systems and SOC analysis. I focus on data engineering and analytics, with practical work in operational reporting, workflow automation and data platforms.</p></div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {(['Batch & streaming', 'Warehouse modeling', 'Data quality', 'Analytics & BI']).map((skill, i) => <li className="flex min-h-12 items-center gap-2 rounded-lg border border-[#3b2c50] bg-[#151020] px-3 text-sm text-[#e3d8f0]" key={skill}><span className="text-[#bd96ff]"><Icon name={i % 2 ? 'layers' : 'code'} size={17}/></span>{skill}</li>)}
           </ul>
@@ -270,13 +286,13 @@ export default function App() {
       </section>
       <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 border-t border-[#2d253a] bg-[#100c19]">
         <div className={`${container} flex flex-col justify-between gap-5 py-10 sm:flex-row sm:items-center`}>
-          <div><p className={`${kicker} text-[#c6a5ff]`}>04 / Contact</p><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Contact details will be added to the published portfolio.</p></div>
-          <MagneticLink href="#projects" secondary><Icon name="book" size={17}/> Browse projects</MagneticLink>
+          <div><p className={`${kicker} text-[#c6a5ff]`}>05 / Contact</p><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
+          <div className="flex flex-wrap gap-3"><MagneticLink href="mailto:hubertlewellyn77@gmail.com" secondary><Icon name="mail" size={17}/> Email <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://linkedin.com/in/hubert-l-nkrumah" secondary>LinkedIn <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://github.com/Demigod-88" secondary><Icon name="code" size={17}/> GitHub <Icon name="out" size={14}/></MagneticLink></div>
         </div>
       </section>
     </main>
     <footer className="border-t border-[#292235]">
-      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#bfb5d0]`}><span>Pipelinefolio · Data Engineering</span><span>Portfolio preview · Sample content</span></div>
+      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#bfb5d0]`}><span>Hubert Nkrumah · Data Engineering</span><span>Built around real work and clearly labelled project plans</span></div>
     </footer>
     {scrolled && <a href="#top" aria-label="Back to top" className="fixed right-4 bottom-4 z-20 grid size-12 place-items-center rounded-xl border border-[#7652ad] bg-[#211539]/95 text-[#e7d3ff] shadow-lg backdrop-blur transition hover:bg-[#3c2464] sm:right-7 sm:bottom-7"><Icon name="up"/></a>}
     {project && <ProjectDialog project={project} close={() => {
