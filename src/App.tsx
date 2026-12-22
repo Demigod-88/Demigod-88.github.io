@@ -11,7 +11,7 @@ const iconPaths = {
   up: 'M12 19V5m-6 6 6-6 6 6', close: 'm6 6 12 12M18 6 6 18',
   layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
   code: 'm8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18',
-  mail: 'M3 5h18v14H3zM3 6l9 7 9-7', book: 'M12 6v15m0-15C9 4 6 3 3 4v15c3-1 6 0 9 2 3-2 6-3 9-2V4c-3-1-6 0-9 2Z',
+  mail: 'M3 5h18v14H3zM3 6l9 7 9-7', sun: 'M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z', moon: 'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z', book: 'M12 6v15m0-15C9 4 6 3 3 4v15c3-1 6 0 9 2 3-2 6-3 9-2V4c-3-1-6 0-9 2Z',
 }
 function Icon({ name, size = 18 }: { name: keyof typeof iconPaths; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={iconPaths[name]}/></svg>
@@ -119,6 +119,26 @@ export default function App() {
   const [filter, setFilter] = useState('All projects')
   const [scrolled, setScrolled] = useState(false)
   const [pipelinePlaying, setPipelinePlaying] = useState(true)
+  const [preference, setPreference] = useState<'system' | 'dark' | 'light'>(() => {
+    try {
+      const saved = localStorage.getItem('portfolio-theme')
+      return saved === 'dark' || saved === 'light' ? saved : 'system'
+    } catch { return 'system' }
+  })
+  const [systemTheme, setSystemTheme] = useState<'dark' | 'light>(() => matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  const theme = preference === 'system' ? systemTheme : preference
+  useEffect(() => {
+    const media = matchMedia('(prefers-color-scheme: light)')
+    const sync = () => setSystemTheme(media.matches ? 'light' : 'dark')
+    media.addEventListener('change', sync)
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    try {
+      if (preference === 'system') localStorage.removeItem('portfolio-theme')
+      else localStorage.setItem('portfolio-theme', preference)
+    } catch { /* Theme still works when storage is unavailable. */ }
+    return () => media.removeEventListener('change', sync)
+  }, [preference, theme])
   const [showTullowProjects, setShowTullowProjects] = useState(false)
   const tullowProjects = useRef<HTMLDivElement>(null)
   const dropdown = useRef<HTMLDetailsElement>(null)
@@ -176,7 +196,7 @@ export default function App() {
     }
   }, [])
 
-  return <div id="top" tabIndex={-1} className="relative min-h-screen bg-[#0b0913] text-[#f3effb]">
+  return <div id="top" data-theme={theme} tabIndex={-1} className="relative min-h-screen bg-[#111315] text-[#F1F0EA]">
     <a href="#main" className="sr-only fixed top-2 left-2 z-60 rounded-lg bg-[#c7aaff] p-3 text-[#100b1c] focus:not-sr-only">Skip to content</a>
     <div ref={spotlight} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-10 opacity-0"><div className="size-[480px] -translate-1/2 rounded-full bg-[radial-gradient(circle,#a058ff15,transparent_66%)]"/></div>
     <div ref={cursor} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-60 opacity-0"><div className="size-6 -translate-1/2 rounded-full border border-[#c6a0ff]/65 shadow-[0_0_14px_#a96aff5c]"/></div>
@@ -205,7 +225,10 @@ export default function App() {
           </details>
           <a href="#skills" className={focusNav}>Skills</a>
         </div>
-        <a href="#contact" className="hidden min-h-11 items-center gap-2 rounded-lg border border-[#43335e] bg-[#1b112d] px-3 text-sm font-semibold text-[#e4d1ff] transition hover:border-[#b38bff] hover:bg-[#2a1943] sm:inline-flex"><Icon name="mail" size={16}/> Contact</a>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setPreference(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={preference === 'system' ? 'Following system theme' : 'Manual theme preference'} className="grid size-10 place-items-center rounded-lg border border-white/15 bg-white/8 text-[#E6AD55] backdrop-blur-2xl transition hover:border-[#E6AD55]"><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17}/></button>
+          <a href="#contact" className="hidden min-h-11 items-center gap-2 rounded-lg border border-[#5B4A32] bg-[#29231A]/80 px-3 text-sm font-semibold text-[#F1D2A0] backdrop-blur-2xl transition hover:border-[#E6AD55] sm:inline-flex"><Icon name="mail" size={16}/> Contact</a>
+        </div>
       </nav>
     </header>
     <main id="main" tabIndex={-1}>
