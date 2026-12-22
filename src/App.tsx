@@ -119,6 +119,8 @@ export default function App() {
   const [filter, setFilter] = useState('All projects')
   const [scrolled, setScrolled] = useState(false)
   const [pipelinePlaying, setPipelinePlaying] = useState(true)
+  const [showTullowProjects, setShowTullowProjects] = useState(false)
+  const tullowProjects = useRef<HTMLDivElement>(null)
   const dropdown = useRef<HTMLDetailsElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const spotlight = useRef<HTMLDivElement>(null)
@@ -140,6 +142,7 @@ export default function App() {
       if (spotlight.current) spotlight.current.style.opacity = '0'
     }
     const outside = (e: MouseEvent) => { if (dropdown.current && !dropdown.current.contains(e.target as Node)) dropdown.current.open = false }
+    const closeTullowProjects = (e: globalThis.PointerEvent) => { if (tullowProjects.current && !tullowProjects.current.contains(e.target as Node)) setShowTullowProjects(false) }
     const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     const syncPointer = () => {
       window.removeEventListener('pointermove', onPointer)
@@ -153,6 +156,7 @@ export default function App() {
     document.documentElement.addEventListener('pointerleave', hide)
     window.addEventListener('blur', hide)
     document.addEventListener('click', outside)
+    document.addEventListener('pointerdown', closeTullowProjects)
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
         entry.target.classList.add('motion-safe:animate-[rise-in_.75s_ease-out_both]')
@@ -167,6 +171,7 @@ export default function App() {
       window.removeEventListener('blur', hide)
       document.documentElement.removeEventListener('pointerleave', hide)
       document.removeEventListener('click', outside)
+      document.removeEventListener('pointerdown', closeTullowProjects)
       observer.disconnect()
     }
   }, [])
@@ -199,7 +204,6 @@ export default function App() {
             </div>
           </details>
           <a href="#skills" className={focusNav}>Skills</a>
-          <a href="#about" className={focusNav}>About</a>
         </div>
         <a href="#contact" className="hidden min-h-11 items-center gap-2 rounded-lg border border-[#43335e] bg-[#1b112d] px-3 text-sm font-semibold text-[#e4d1ff] transition hover:border-[#b38bff] hover:bg-[#2a1943] sm:inline-flex"><Icon name="mail" size={16}/> Contact</a>
       </nav>
@@ -211,10 +215,9 @@ export default function App() {
           <div className="relative z-10">
             <p className={`${kicker} inline-flex min-h-8 items-center gap-2 rounded-full border border-[#4b3566] bg-[#1c122c] px-3 text-[#d5b7ff]`}><span className="size-1.5 rounded-full bg-[#bb93ff] shadow-[0_0_9px_#c387ff]"/> Data Engineer · Analytics Engineer</p>
             <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">Hubert<br/><span className="bg-[linear-gradient(100deg,#d0aaff_5%,#ae83ff_48%,#75efdb_105%)] bg-clip-text text-transparent">Nkrumah.</span></h1>
-            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">I am a Petrochemical Engineering graduate with experience in well engineering, fuel supply operations and technical problem-solving. I build dashboards, automate workflows and develop data engineering projects that turn operational data into useful decisions.</p>
+            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">I am an engineering graduate with experience in well engineering, fuel supply operations and technical problem-solving. I build dashboards, automate workflows and develop data engineering projects that turn operational data into useful decisions.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <MagneticLink href="#projects">Explore projects <Icon name="arrow" size={17}/></MagneticLink>
-              <MagneticLink href="#about" secondary>About me</MagneticLink>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[740px] lg:scale-[1.03]">
@@ -260,32 +263,23 @@ export default function App() {
         <div className="mb-6">
           <p className={`${kicker} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 02 / Experience</p>
           <h2 id="experience-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Where I’ve worked</h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Engineering, operations, analytics and technical enablement. The Tullow section includes eight operational and reporting projects.</p>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Experience across well engineering, fuel supply operations and security operations.</p>
         </div>
         <div className="grid gap-3" data-reveal>
           {experience.map(item => <article key={item.id} className="overflow-hidden rounded-xl border border-[#382b4a] bg-[linear-gradient(120deg,#171122,#100d19)] p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-display text-lg font-bold text-[#f3effb]">{item.role}</h3><p className="mt-1 text-sm text-[#c2b5d2]">{item.organisation}</p></div><span className="font-mono text-xs text-[#b9a8ce]">{item.period} · {item.type}</span></div>
             <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[#c9c0d6]">{item.summary}</p>
             <div className="mt-3 flex flex-wrap gap-2">{item.tools.map(tool => <span key={tool} className="rounded-full border border-[#514068] px-2.5 py-1 text-xs text-[#d9cdeb]">{tool}</span>)}</div>
-            {item.projects && <div className="mt-5"><h4 className="mb-3 font-mono text-xs tracking-[.16em] text-[#c9a9f5] uppercase">Tullow project portfolio · 08 projects</h4><div className="grid gap-2 md:grid-cols-2">{item.projects.map(project => <div key={project.title} className="rounded-lg border border-[#3b2d4e] bg-[#130f1e] p-3.5"><div className="flex items-start justify-between gap-3"><h5 className="font-semibold leading-snug text-[#f0e8fb]">{project.title}</h5><span className="shrink-0 rounded-full border border-[#28584f] bg-[#102722] px-2 py-0.5 font-mono text-[10px] text-[#8fe7d1]">{project.status}</span></div><p className="mt-2 text-sm leading-relaxed text-[#bdb2cd]">{project.summary}</p><div className="mt-3 flex flex-wrap gap-1.5">{project.tools.map(tool => <span key={tool} className="rounded border border-[#40334f] px-2 py-0.5 text-[11px] text-[#cbbbdc]">{tool}</span>)}</div></div>)}</div></div>}
+            {item.projects && <div ref={tullowProjects} className="mt-4"><button type="button" aria-expanded={showTullowProjects} onClick={() => setShowTullowProjects(value => !value)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#594477] bg-[#211631] px-3.5 text-sm font-semibold text-[#dfcaff] transition hover:border-[#b38bff] hover:bg-[#2b1c40]">{showTullowProjects ? 'Hide projects' : 'See projects'}<span aria-hidden="true" className={`transition-transform ${showTullowProjects ? 'rotate-180' : ''}`}><Icon name="down" size={15}/></span></button>{showTullowProjects && <div className="mt-3 grid gap-2 md:grid-cols-2">{item.projects.map(project => <div key={project.title} className="rounded-lg border border-[#3b2d4e] bg-[#130f1e] p-3.5"><div className="flex items-start justify-between gap-3"><h5 className="font-semibold leading-snug text-[#f0e8fb]">{project.title}</h5><span className="shrink-0 rounded-full border border-[#28584f] bg-[#102722] px-2 py-0.5 font-mono text-[10px] text-[#8fe7d1]">{project.status}</span></div><p className="mt-2 text-sm leading-relaxed text-[#bdb2cd]">{project.summary}</p><div className="mt-3 flex flex-wrap gap-1.5">{project.tools.map(tool => <span key={tool} className="rounded border border-[#40334f] px-2 py-0.5 text-[11px] text-[#cbbbdc]">{tool}</span>)}</div></div>)}</div>}</div>}
           </article>)}
         </div>
       </section>
 
       <SkillsGalaxy/>
 
-      <section id="about" aria-labelledby="about-heading" className={`${container} scroll-mt-28 pb-12`}>
-        <div data-reveal className="grid gap-7 rounded-2xl border border-[#382b4a] bg-[linear-gradient(125deg,#1a112a,#12101d)] p-6 sm:p-9 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div><p className={`${kicker} text-[#c6a5ff]`}>04 / About</p><h2 id="about-heading" className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Good data starts upstream.</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-[#c1b7d2]">I’m Hubert Nkrumah, a Petrochemical Engineering graduate of KNUST. My experience spans well engineering, fuel supply operations, hydraulic systems and SOC analysis. I focus on data engineering and analytics, with practical work in operational reporting, workflow automation and data platforms.</p></div>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {(['Batch & streaming', 'Warehouse modeling', 'Data quality', 'Analytics & BI']).map((skill, i) => <li className="flex min-h-12 items-center gap-2 rounded-lg border border-[#3b2c50] bg-[#151020] px-3 text-sm text-[#e3d8f0]" key={skill}><span className="text-[#bd96ff]"><Icon name={i % 2 ? 'layers' : 'code'} size={17}/></span>{skill}</li>)}
-          </ul>
-        </div>
-      </section>
       <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 border-t border-[#2d253a] bg-[#100c19]">
         <div className={`${container} flex flex-col justify-between gap-5 py-10 sm:flex-row sm:items-center`}>
-          <div><p className={`${kicker} text-[#c6a5ff]`}>05 / Contact</p><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
+          <div><p className={`${kicker} text-[#c6a5ff]`}>04 / Contact</p><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
           <div className="flex flex-wrap gap-3"><MagneticLink href="mailto:hubertlewellyn77@gmail.com" secondary><Icon name="mail" size={17}/> Email <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://linkedin.com/in/hubert-l-nkrumah" secondary>LinkedIn <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://github.com/Demigod-88" secondary><Icon name="code" size={17}/> GitHub <Icon name="out" size={14}/></MagneticLink></div>
         </div>
       </section>
