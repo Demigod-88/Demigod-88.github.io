@@ -74,19 +74,19 @@ function Orbit({ members, active, select, playing }: { members: Skill[]; active:
     }
   }, [members.length, playing])
 
-  return <div ref={frame} className="relative isolate h-[300px] overflow-hidden rounded-xl border border-[#3c2e55] bg-[radial-gradient(ellipse_at_center,#2a1847_0%,#151023_39%,#0e0c18_76%)] sm:h-[380px]">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(#a581ed11_1px,transparent_1px),linear-gradient(90deg,#a581ed11_1px,transparent_1px)] bg-[size:26px_26px] [mask-image:radial-gradient(ellipse,#000,transparent_86%)]"/>
-    <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-xs text-[#cbb4f1]"><span className="size-1.5 rounded-full bg-[#9f7cec] shadow-[0_0_12px_#ad80ff]"/> H / ORBITAL MAP</div>
-    <div className="absolute right-4 bottom-4 font-mono text-xs text-[#c3aedf]">{String(members.length).padStart(2, '0')} IN ORBIT</div>
+  return <div ref={frame} className="relative isolate h-[300px] overflow-hidden rounded-xl border border-[var(--atelier-line)] bg-[radial-gradient(ellipse_at_center,#273034_0%,#171C1E_44%,#111315_80%)] sm:h-[380px]">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(#9CCBD610_1px,transparent_1px),linear-gradient(90deg,#9CCBD610_1px,transparent_1px)] bg-[size:26px_26px] [mask-image:radial-gradient(ellipse,#000,transparent_86%)]"/>
+    <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-xs text-[#E6AD55]"><span className="size-1.5 rounded-full bg-[#E6AD55] shadow-[0_0_12px_#E6AD55]"/> H / ORBITAL MAP</div>
+    <div className="absolute right-4 bottom-4 font-mono text-xs text-[#A5A9A8]">{String(members.length).padStart(2, '0')} IN ORBIT</div>
     <svg aria-hidden="true" viewBox="0 0 600 360" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full">
-      {Array.from({ length: 78 }, (_, i) => <circle key={i} cx={18 + i * 173 % 568} cy={16 + i * 89 % 328} r={i % 8 === 0 ? 1.45 : .7} fill={i % 7 ? '#c29dff' : '#81ecd9'} opacity={.15 + i % 5 / 10}/>)}
+      {Array.from({ length: 78 }, (_, i) => <circle key={i} cx={18 + i * 173 % 568} cy={16 + i * 89 % 328} r={i % 8 === 0 ? 1.45 : .7} fill={i % 7 ? '#E6AD55' : '#9CCBD6'} opacity={.15 + i % 5 / 10}/>)}
       {tracks.map(({ rx, ry, angle, color }) => <g key={angle} transform={`rotate(${angle} 300 180)`}>
         <ellipse cx="300" cy="180" rx={rx} ry={ry} fill="none" stroke={color} strokeOpacity=".15" strokeWidth="5"/>
         <ellipse cx="300" cy="180" rx={rx} ry={ry} fill="none" stroke={color} strokeOpacity=".62" strokeWidth="1" strokeDasharray="3 4"/>
       </g>)}
-      <path d="M300 97v28m0 110v28m-83-83h28m110 0h28" stroke="#ac83e6" strokeOpacity=".46" strokeDasharray="2 4"/>
+      <path d="M300 97v28m0 110v28m-83-83h28m110 0h28" stroke="#9CCBD6" strokeOpacity=".46" strokeDasharray="2 4"/>
     </svg>
-    <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full border border-[#ae80ff] bg-[radial-gradient(circle_at_35%_30%,#7650b5,#38215d_64%,#210f3b)] font-display text-[30px] font-bold text-[#fcf4ff] shadow-[0_0_30px_#a263f989,0_0_0_8px_#a263f91a,inset_0_0_15px_#c79bfa50] sm:size-20 sm:text-4xl">H<span className="absolute top-2 left-3 font-mono text-xs font-normal text-[#f1dcff] sm:top-2.5 sm:left-4">1</span></div>
+    <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full border border-[#E6AD55] bg-[radial-gradient(circle_at_35%_30%,#8B5A1A,#38215d_64%,#171A1B)] font-display text-[30px] font-bold text-[#F1F0EA] shadow-[0_0_30px_#E6AD5530,0_0_0_8px_#E6AD5514,inset_0_0_15px_#9CCBD650] sm:size-20 sm:text-4xl">H<span className="absolute top-2 left-3 font-mono text-xs font-normal text-[#F1F0EA] sm:top-2.5 sm:left-4">1</span></div>
     {members.map((skill, index) => {
       const { x, y } = orbitPoint(index, members.length, elapsed.current)
       const selected = active === skill
@@ -95,9 +95,9 @@ function Orbit({ members, active, select, playing }: { members: Skill[]; active:
         onPointerLeave={() => { hovered.current = false }}
         onClick={() => select(skill)} aria-label={skill.name} aria-pressed={selected}
         style={{ left: `${x}%`, top: `${y}%`, '--skill': skill.color } as CSSProperties}
-        className={`group absolute grid size-11 -translate-1/2 cursor-pointer place-items-center rounded-full border bg-[rgba(27,32,35,.68)] text-[var(--skill)] backdrop-blur-xl hover:z-20 hover:border-[var(--skill)] hover:bg-[#2d2144] focus-visible:z-20 ${selected ? 'z-[2] border-[var(--skill)] shadow-[0_0_16px_var(--skill)]' : 'border-[#5a4776]'}`}>
+        className={`group absolute grid size-11 -translate-1/2 cursor-pointer place-items-center rounded-full border bg-[rgba(27,32,35,.68)] text-[var(--skill)] backdrop-blur-xl hover:z-20 hover:border-[var(--skill)] hover:bg-[#283337] focus-visible:z-20 ${selected ? 'z-[2] border-[var(--skill)] shadow-[0_0_16px_var(--skill)]' : 'border-[#536064]'}`}>
         <Badge skill={skill}/>
-        <span aria-hidden="true" className="pointer-events-none absolute top-full mt-1 hidden w-max max-w-28 rounded bg-[#171021] px-2 py-1 text-xs text-[#eee5f8] group-hover:block group-focus-visible:block">{skill.name}</span>
+        <span aria-hidden="true" className="pointer-events-none absolute top-full mt-1 hidden w-max max-w-28 rounded bg-[#171A1B] px-2 py-1 text-xs text-[#F1F0EA] group-hover:block group-focus-visible:block">{skill.name}</span>
       </button>
     })}
   </div>
@@ -121,41 +121,41 @@ export default function SkillsGalaxy() {
   return <section id="skills" aria-labelledby="skills-heading" className="mx-auto w-full max-w-[1376px] scroll-mt-32 px-5 pb-13 sm:px-9 lg:px-14">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className={`${mono} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 03 / Technical toolkit</p>
+        <p className={`${mono} flex items-center gap-2 text-[#E6AD55]`}><span className="h-px w-6 bg-[#E6AD55]"/> 03 / Technical toolkit</p>
         <h2 id="skills-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Skills Galaxy</h2>
         <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore the data and analytics engineering stack. Select an orbiting tool or find it in the index below.</p>
       </div>
-      <button type="button" onClick={() => setPlaying(v => !v)} className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#49395f] bg-[#181122] px-3 text-sm text-[#e5d6f9] hover:border-[#af8bea] [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:inline-flex">
+      <button type="button" onClick={() => setPlaying(v => !v)} className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#536064] bg-[#202629] px-3 text-sm text-[#D6D9D5] hover:border-[#E6AD55] [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:inline-flex">
         <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">{playing ? <path d="M6 3v10m4-10v10"/> : <path d="m6 3 6 5-6 5Z"/>}</svg>{playing ? 'Pause orbit' : 'Resume orbit'}
       </button>
     </div>
-    <div data-reveal className="rounded-2xl border border-[#332747] bg-[linear-gradient(145deg,#171122,#100d1b)] p-3 sm:p-4">
+    <div data-reveal className="rounded-2xl border border-[var(--atelier-line)] bg-[var(--atelier-glass-strong)] p-3 sm:p-4">
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.47fr)]">
         <Orbit members={inOrbit} active={active} select={setActive} playing={playing}/>
         <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-[#3c2e55] bg-[rgba(27,32,35,.52)] p-4 sm:p-5 backdrop-blur-xl">
-          <div aria-live="polite" className="min-h-43 rounded-lg border border-[#433157] bg-[rgba(37,45,48,.62)] p-4 backdrop-blur-xl">
-            <p className={`${mono} text-[#cdb3f4]`}>{active.group} / Selected tool</p>
+          <div aria-live="polite" className="min-h-43 border-b border-[var(--atelier-line)] pb-4">
+            <p className={`${mono} text-[#E6AD55]`}>{active.group} / Selected tool</p>
             <div className="mt-3 flex items-center gap-3"><Badge key={active.name} skill={active} large/><h3 className="font-display text-2xl leading-tight font-bold">{active.name}</h3></div>
-            <p className="mt-3 text-sm leading-relaxed text-[#d0c4df]">{active.use}</p><p className="mt-2 font-mono text-xs text-[#bda7d8]">Self-assessed level: {active.level}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#D2D6D3]">{active.use}</p><p className="mt-2 font-mono text-xs text-[#A5A9A8]">Self-assessed level: {active.level}</p>
           </div>
           <div>
-            <p id="galaxy-filter" className="mb-2 font-mono text-xs tracking-widest text-[#cdb3f4] uppercase">Filter by specialty</p>
+            <p id="galaxy-filter" className="mb-2 font-mono text-xs tracking-widest text-[#E6AD55] uppercase">Filter by specialty</p>
             <div role="group" aria-labelledby="galaxy-filter" className="flex flex-wrap gap-2">
               {(['All', ...skillGroups] as const).map(item => <button key={item} type="button" aria-pressed={group === item}
                 onClick={() => {
                   setGroup(item)
                   if (item !== 'All' && active.group !== item) setActive(skills.find(skill => skill.group === item) ?? skills[0])
-                }} className={`min-h-11 cursor-pointer rounded-lg border px-3 text-sm transition ${group === item ? 'border-[#a47ae5] bg-[#392557] text-[#f1e6ff]' : 'border-[#453653] bg-[#1d1529] text-[#d4c8e2] hover:border-[#a47ae5]'}`}>{item}</button>)}
+                }} className={`min-h-11 cursor-pointer rounded-lg border px-3 text-sm transition ${group === item ? 'border-[#E6AD55] bg-[#3B3327] text-[#F1F0EA]' : 'border-[#536064] bg-[#202629] text-[#D2D6D3] hover:border-[#E6AD55]'}`}>{item}</button>)}
             </div>
           </div>
         </div>
       </div>
-      <div className="mt-3 rounded-xl border border-[#332747] bg-[rgba(20,25,28,.54)] p-4 sm:p-5 backdrop-blur-xl">
-        <div className="mb-3 flex items-center justify-between gap-2"><h3 className={`${mono} text-[#d4baf6]`}>Tool index</h3><span className="font-mono text-xs text-[#c2b1d7]" aria-live="polite">{list.length} tools</span></div>
+      <div className="mt-3 border-t border-[var(--atelier-line)] pt-4 sm:pt-5">
+        <div className="mb-3 flex items-center justify-between gap-2"><h3 className={`${mono} text-[#E6AD55]`}>Tool index</h3><span className="font-mono text-xs text-[#A5A9A8]" aria-live="polite">{list.length} tools</span></div>
         <ul className="flex flex-wrap gap-2">
           {list.map(skill => <li key={skill.name} className="max-w-full">
             <button type="button" onClick={() => setActive(skill)} aria-pressed={skill === active}
-              className={`inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-lg border px-3 text-left text-sm transition ${skill === active ? 'border-[#a47ae5] bg-[#372653] text-[#f5ebff]' : 'border-[#392e49] bg-[#191323] text-[#d9cce9] hover:border-[#8c6ab7]'}`}><Badge skill={skill}/>{skill.name}</button>
+              className={`inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-lg border px-3 text-left text-sm transition ${skill === active ? 'border-[#E6AD55] bg-[#3B3327] text-[#F1F0EA]' : 'border-[#536064] bg-[#202629] text-[#D2D6D3] hover:border-[#9CCBD6]'}`}><Badge skill={skill}/>{skill.name}</button>
           </li>)}
         </ul>
       </div>
