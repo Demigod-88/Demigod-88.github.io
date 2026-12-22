@@ -95,7 +95,7 @@ function Orbit({ members, active, select, playing }: { members: Skill[]; active:
         onPointerLeave={() => { hovered.current = false }}
         onClick={() => select(skill)} aria-label={skill.name} aria-pressed={selected}
         style={{ left: `${x}%`, top: `${y}%`, '--skill': skill.color } as CSSProperties}
-        className={`group absolute grid size-11 -translate-1/2 cursor-pointer place-items-center rounded-full border bg-[#1b152b] text-[var(--skill)] hover:z-20 hover:border-[var(--skill)] hover:bg-[#2d2144] focus-visible:z-20 ${selected ? 'z-[2] border-[var(--skill)] shadow-[0_0_16px_var(--skill)]' : 'border-[#5a4776]'}`}>
+        className={`group absolute grid size-11 -translate-1/2 cursor-pointer place-items-center rounded-full border bg-[rgba(27,32,35,.68)] text-[var(--skill)] backdrop-blur-xl hover:z-20 hover:border-[var(--skill)] hover:bg-[#2d2144] focus-visible:z-20 ${selected ? 'z-[2] border-[var(--skill)] shadow-[0_0_16px_var(--skill)]' : 'border-[#5a4776]'}`}>
         <Badge skill={skill}/>
         <span aria-hidden="true" className="pointer-events-none absolute top-full mt-1 hidden w-max max-w-28 rounded bg-[#171021] px-2 py-1 text-xs text-[#eee5f8] group-hover:block group-focus-visible:block">{skill.name}</span>
       </button>
@@ -132,8 +132,8 @@ export default function SkillsGalaxy() {
     <div data-reveal className="rounded-2xl border border-[#332747] bg-[linear-gradient(145deg,#171122,#100d1b)] p-3 sm:p-4">
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.47fr)]">
         <Orbit members={inOrbit} active={active} select={setActive} playing={playing}/>
-        <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-[#3c2e55] bg-[#171122] p-4 sm:p-5">
-          <div aria-live="polite" className="min-h-43 rounded-lg border border-[#433157] bg-[#1e152e] p-4">
+        <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-[#3c2e55] bg-[rgba(27,32,35,.52)] p-4 sm:p-5 backdrop-blur-xl">
+          <div aria-live="polite" className="min-h-43 rounded-lg border border-[#433157] bg-[rgba(37,45,48,.62)] p-4 backdrop-blur-xl">
             <p className={`${mono} text-[#cdb3f4]`}>{active.group} / Selected tool</p>
             <div className="mt-3 flex items-center gap-3"><Badge key={active.name} skill={active} large/><h3 className="font-display text-2xl leading-tight font-bold">{active.name}</h3></div>
             <p className="mt-3 text-sm leading-relaxed text-[#d0c4df]">{active.use}</p><p className="mt-2 font-mono text-xs text-[#bda7d8]">Self-assessed level: {active.level}</p>
@@ -150,7 +150,7 @@ export default function SkillsGalaxy() {
           </div>
         </div>
       </div>
-      <div className="mt-3 rounded-xl border border-[#332747] bg-[#120e1d] p-4 sm:p-5">
+      <div className="mt-3 rounded-xl border border-[#332747] bg-[rgba(20,25,28,.54)] p-4 sm:p-5 backdrop-blur-xl">
         <div className="mb-3 flex items-center justify-between gap-2"><h3 className={`${mono} text-[#d4baf6]`}>Tool index</h3><span className="font-mono text-xs text-[#c2b1d7]" aria-live="polite">{list.length} tools</span></div>
         <ul className="flex flex-wrap gap-2">
           {list.map(skill => <li key={skill.name} className="max-w-full">
