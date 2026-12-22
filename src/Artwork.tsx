@@ -94,7 +94,7 @@ const morphDots = inputDots.map(([x, y], i) => {
 
 export function PipelineArt({ playing }: { playing: boolean }) {
   const playState = { animationPlayState: playing ? 'running' : 'paused' } as const
-  return <svg viewBox="0 0 720 387" role="img" aria-label="Scattered data documents flow through a violet processing tunnel and emerge as a dashboard." className="h-full w-full">
+  return <svg viewBox="0 0 720 387" role="img" aria-label="Scattered data records move through a processing pipeline and emerge as an analytics dashboard." className="h-full w-full">
     <defs>
       <linearGradient id="channel" x1="0%" x2="100%" y1="0%" y2="0%"><stop stopColor="#9A641D" stopOpacity=".32"/><stop offset=".52" stopColor="#E6AD55" stopOpacity=".17"/><stop offset="1" stopColor="#9CCBD6" stopOpacity=".13"/></linearGradient>
       <linearGradient id="edges"><stop stopColor="#E6AD55"/><stop offset=".68" stopColor="#B77B2D"/><stop offset="1" stopColor="#9CCBD6"/></linearGradient>
@@ -121,8 +121,8 @@ export function PipelineArt({ playing }: { playing: boolean }) {
     </g>)}
     <g className="animate-[matrix-in_1.6s_ease-out_both]">
       {docs.map(({x, y, scale}, i) => <g key={x+y} transform={`translate(${x} ${y}) scale(${scale}) skewY(-12)`}>
-        <path d="M0 0H39L52 13V68H0Z" fill="url(#document)" stroke="#8356d7" strokeWidth=".9"/>
-        <path d="M39 0V13H52" fill="none" stroke="#ae87fb" strokeWidth=".8"/>
+        <path d="M0 0H39L52 13V68H0Z" fill="url(#document)" stroke="#B77B2D" strokeWidth=".9"/>
+        <path d="M39 0V13H52" fill="none" stroke="#E6AD55" strokeWidth=".8"/>
         <path d="M8 12H30V19H8Z M8 28H43V33H8Z M8 38H38V43H8Z M8 48H43V53H8Z M8 58H29V63H8Z" fill="url(#dotgrid)" opacity={i === 1 ? 1 : .73}/>
       </g>)}
     </g>
@@ -133,24 +133,24 @@ export function PipelineArt({ playing }: { playing: boolean }) {
         opacity={.12 + i % 7 / 22} filter={i % 9 === 0 ? 'url(#neon)' : undefined}/>
     })}
     <g className="motion-safe:animate-[feed-sheet_7.2s_linear_infinite]" style={playState}>
-      <path d="M0 0H33L44 11V57H0Z" fill="url(#document)" stroke="#c49cff"/>
-      <path d="M33 0V11H44" fill="none" stroke="#c49cff"/>
+      <path d="M0 0H33L44 11V57H0Z" fill="url(#document)" stroke="#E6AD55"/>
+      <path d="M33 0V11H44" fill="none" stroke="#E6AD55"/>
       <path d="M7 13H29V18H7Z M7 23H38V28H7Z M7 33H34V38H7Z M7 43H36V48H7Z" fill="url(#dotgrid)"/>
     </g>
     <g transform="translate(550 101) skewY(9)">
-      <rect x="-6" y="8" width="148" height="125" rx="7" fill="#2cd5b0" opacity=".09"/>
-      <rect width="145" height="123" rx="6" fill="url(#screen)" stroke="#59e8cf" strokeOpacity=".76"/>
-      <path d="M0 20H145" stroke="#57dbca" strokeOpacity=".32"/>
-      <circle cx="10" cy="10" r="2" fill="#68f2db"/><circle cx="17" cy="10" r="1.7" fill="#3c918d"/><circle cx="24" cy="10" r="1.7" fill="#3c918d"/>
-      <path d="M100 10H134" stroke="#519d9d" strokeDasharray="3 3"/>
-      <path d="M13 41H133 M13 55H133 M13 69H133 M13 83H133 M13 97H133 M15 36V97" stroke="#62cfca" strokeOpacity=".2" strokeWidth=".7"/>
+      <rect x="-6" y="8" width="148" height="125" rx="7" fill="#9CCBD6" opacity=".09"/>
+      <rect width="145" height="123" rx="6" fill="url(#screen)" stroke="#9CCBD6" strokeOpacity=".76"/>
+      <path d="M0 20H145" stroke="#9CCBD6" strokeOpacity=".32"/>
+      <circle cx="10" cy="10" r="2" fill="#9CCBD6"/><circle cx="17" cy="10" r="1.7" fill="#536F75"/><circle cx="24" cy="10" r="1.7" fill="#536F75"/>
+      <path d="M100 10H134" stroke="#536F75" strokeDasharray="3 3"/>
+      <path d="M13 41H133 M13 55H133 M13 69H133 M13 83H133 M13 97H133 M15 36V97" stroke="#536F75" strokeOpacity=".2" strokeWidth=".7"/>
       <path d={chartPath} fill="none" stroke="#E6AD55" strokeOpacity=".2" strokeWidth="1" strokeDasharray="2 4"/>
       <g className="motion-safe:animate-[resolve-chart_7.2s_linear_infinite]" style={playState}>
         <path d={`${chartPath}V97H15Z`} fill="url(#chart)"/>
         <path d={chartPath} fill="none" stroke="#E6AD55" strokeWidth="1.6" filter="url(#neon)"/>
         {[[31,76],[61,59],[92,48],[126,34]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="2.1" fill="#F4D9A8"/>)}
       </g>
-      <path d="M14 109H47 M57 109H77 M91 109H131" stroke="#59e8cf" strokeOpacity=".52" strokeDasharray="4 3"/>
+      <path d="M14 109H47 M57 109H77 M91 109H131" stroke="#9CCBD6" strokeOpacity=".52" strokeDasharray="4 3"/>
     </g>
     <g className="motion-reduce:hidden">
       {morphDots.map((point, i) => <circle key={i} r={i % 8 === 0 ? 2 : 1.14} fill="#F1D2A0"
@@ -158,10 +158,10 @@ export function PipelineArt({ playing }: { playing: boolean }) {
         style={{ ...point, ...playState, animationDelay: `${(i % 9) * 26}ms`, opacity: 0 }} />)}
     </g>
     <g fontFamily="monospace" fontSize="14" letterSpacing="1.2" className="hidden lg:block">
-      <path d="M108 297v19 M340 267v49 M608 265v51" stroke="#776397" strokeDasharray="2 4"/>
-      <text x="108" y="338" textAnchor="middle" fill="#bea6ec">01 / RAW DATA</text>
-      <text x="340" y="338" textAnchor="middle" fill="#c4aaff">02 / PROCESS</text>
-      <text x="608" y="338" textAnchor="middle" fill="#8ff2e0">03 / INSIGHTS</text>
+      <path d="M108 297v19 M340 267v49 M608 265v51" stroke="#9A7B4E" strokeDasharray="2 4"/>
+      <text x="108" y="338" textAnchor="middle" fill="#E6AD55">01 / RAW DATA</text>
+      <text x="340" y="338" textAnchor="middle" fill="#E6AD55">02 / PROCESS</text>
+      <text x="608" y="338" textAnchor="middle" fill="#9CCBD6">03 / INSIGHTS</text>
     </g>
   </svg>
 }
