@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@keyframes matrix-in {
+  from { opacity: 0; transform: translateX(-9px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes feed-sheet {
+  0% { opacity: 0; transform: translate(126px, 142px) skewY(-10deg); }
+  7% { opacity: 1; transform: translate(140px, 142px) skewY(-10deg); }
+  22% { opacity: .92; transform: translate(224px, 149px) scale(.5) skewY(-10deg); }
+  28%, 100% { opacity: 0; transform: translate(252px, 157px) scale(.36); }
+}
+
+@keyframes morph-data {
+  0%, 6% { opacity: 0; translate: var(--start); }
+  12% { opacity: .85; translate: var(--start); }
+  22% { opacity: 1; translate: var(--entry); fill: #dcc6ff; }
+  40% { opacity: .95; translate: var(--middle); fill: #bb8dff; }
+  58% { opacity: .95; translate: var(--exit); fill: #80f7dd; }
+  72%, 78% { opacity: 1; translate: var(--end); fill: #baffee; }
+  86%, 100% { opacity: 0; translate: var(--end); fill: #baffee; }
+}
+
+@keyframes resolve-chart {
+  0%, 65% { opacity: .12; }
+  79%, 91% { opacity: 1; }
+  100% { opacity: .12; }
+}
+
+@keyframes assemble {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  48% { opacity: .72; }
+  to { transform: translate(0, 0); }
+}
+
+@keyframes rise-in {
+  from { opacity: .55; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes book-open {
+  from { opacity: 0; transform: perspective(900px) rotateY(-13deg) scale(.96); transform-origin: left center; }
+  to { opacity: 1; transform: perspective(900px) rotateY(0) scale(1); transform-origin: left center; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
