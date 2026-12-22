@@ -121,7 +121,7 @@ export default function SkillsGalaxy() {
   return <section id="skills" aria-labelledby="skills-heading" className="mx-auto w-full max-w-[1376px] scroll-mt-32 px-5 pb-13 sm:px-9 lg:px-14">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className={`${mono} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 02 / Technical toolkit</p>
+        <p className={`${mono} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 03 / Technical toolkit</p>
         <h2 id="skills-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Skills Galaxy</h2>
         <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore the data and analytics engineering stack. Select an orbiting tool or find it in the index below.</p>
       </div>
@@ -136,7 +136,7 @@ export default function SkillsGalaxy() {
           <div aria-live="polite" className="min-h-43 rounded-lg border border-[#433157] bg-[#1e152e] p-4">
             <p className={`${mono} text-[#cdb3f4]`}>{active.group} / Selected tool</p>
             <div className="mt-3 flex items-center gap-3"><Badge key={active.name} skill={active} large/><h3 className="font-display text-2xl leading-tight font-bold">{active.name}</h3></div>
-            <p className="mt-3 text-sm leading-relaxed text-[#d0c4df]">{active.use}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#d0c4df]">{active.use}</p><p className="mt-2 font-mono text-xs text-[#bda7d8]">Self-assessed level: {active.level}</p>
           </div>
           <div>
             <p id="galaxy-filter" className="mb-2 font-mono text-xs tracking-widest text-[#cdb3f4] uppercase">Filter by specialty</p>
