@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { ParticleArt, PipelineArt } from './Artwork'
 import { projects } from './projects'
 import type { Project } from './projects'
@@ -24,33 +24,20 @@ function Mark() {
   </svg>
 }
 
-function moveEffect(event: PointerEvent<HTMLElement>, kind: 'tilt' | 'magnet') {
-  if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
-  const x = (event.clientX - left) / width - .5
-  const y = (event.clientY - top) / height - .5
-  const style = event.currentTarget.style
-  style.setProperty('--mx', `${x * (kind === 'tilt' ? 12 : 16)}${kind === 'tilt' ? 'deg' : 'px'}`)
-  style.setProperty('--my', `${y * (kind === 'tilt' ? -12 : 14)}${kind === 'tilt' ? 'deg' : 'px'}`)
-}
-function resetEffect(event: PointerEvent<HTMLElement>) {
-  event.currentTarget.style.removeProperty('--mx')
-  event.currentTarget.style.removeProperty('--my')
-}
-const focusNav = 'inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-[#c4bdd4] transition hover:bg-white/8 hover:text-white sm:px-4'
+pointer effect functionsconst focusNav = 'inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-[#A5A9A8] transition hover:bg-white/8 hover:text-[#F1F0EA] sm:px-4'
 const kicker = 'font-mono text-xs font-medium tracking-[.19em] uppercase'
 const container = 'mx-auto w-full max-w-[1376px] px-5 sm:px-9 lg:px-14'
 
 function MagneticLink({ href, children, secondary = false }: { href: string; children: ReactNode; secondary?: boolean }) {
-  return <a href={href} onPointerMove={e => moveEffect(e, 'magnet')} onPointerLeave={resetEffect}
-    className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border px-5 text-sm font-semibold transition duration-200 motion-safe:[transform:translate(var(--mx,0px),var(--my,0px))] ${secondary ? 'border-[#403550] bg-[#171220]/80 text-[#ece4ff] hover:border-[#9472d5] hover:bg-[#231936]' : 'border-[#b792ff] bg-[#b38bff] text-[#160c27] shadow-[0_0_28px_#a36aff36,inset_0_1px_0_#ffffff53] hover:bg-[#c7aaff]'}`}>
+  return <a href={href}
+    className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border px-5 text-sm font-semibold transition duration-200 ${secondary ? 'border-[var(--atelier-line)] bg-[var(--atelier-glass)] text-[var(--atelier-ink)] hover:border-[var(--atelier-accent)]' : 'border-[#B77B2D] bg-[#E6AD55] text-[#171A1B] hover:bg-[#F0C477]'}`}>
     {children}
   </a>
 }
 
 function Book({ project, open }: { project: Project; open: () => void }) {
   const vars = { '--cover': project.dark, '--ink': project.color, '--glow': project.glow } as CSSProperties
-  return <button type="button" onClick={open} onPointerMove={e => moveEffect(e, 'tilt')} onPointerLeave={resetEffect}
+  return <button type="button" onClick={open} 
       aria-haspopup="dialog" aria-label={`Open ${project.title}: ${project.status}`} style={vars}
       className="group relative w-full min-w-0 cursor-pointer rounded-xl border border-[#2b243b] bg-[#11101c]/90 p-3 text-left transition duration-300 [perspective:700px] hover:border-[var(--ink)] hover:bg-[#171325] sm:p-4">
     <div className="relative mx-1 mt-1 mb-5 h-[196px] sm:mx-2 sm:h-[215px]">
@@ -142,8 +129,6 @@ export default function App() {
   const [showTullowProjects, setShowTullowProjects] = useState(false)
   const tullowProjects = useRef<HTMLDivElement>(null)
   const dropdown = useRef<HTMLDetailsElement>(null)
-  const cursor = useRef<HTMLDivElement>(null)
-  const spotlight = useRef<HTMLDivElement>(null)
   const section = useRef<HTMLElement>(null)
   const bookTrigger = useRef<HTMLElement | null>(null)
   const visible = filter === 'All projects' ? projects : projects.filter(item => item.status === filter)
@@ -151,30 +136,10 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 420)
-    const onPointer = (event: globalThis.PointerEvent) => {
-      if (event.pointerType !== 'mouse') return
-      const at = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
-      if (cursor.current) { cursor.current.style.transform = at; cursor.current.style.opacity = '1' }
-      if (spotlight.current) { spotlight.current.style.transform = at; spotlight.current.style.opacity = '1' }
-    }
-    const hide = () => {
-      if (cursor.current) cursor.current.style.opacity = '0'
-      if (spotlight.current) spotlight.current.style.opacity = '0'
-    }
     const outside = (e: MouseEvent) => { if (dropdown.current && !dropdown.current.contains(e.target as Node)) dropdown.current.open = false }
     const closeTullowProjects = (e: globalThis.PointerEvent) => { if (tullowProjects.current && !tullowProjects.current.contains(e.target as Node)) setShowTullowProjects(false) }
-    const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const syncPointer = () => {
-      window.removeEventListener('pointermove', onPointer)
-      if (motion.matches) window.addEventListener('pointermove', onPointer, { passive: true })
-      else hide()
-    }
-    syncPointer()
-    motion.addEventListener('change', syncPointer)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    document.documentElement.addEventListener('pointerleave', hide)
-    window.addEventListener('blur', hide)
     document.addEventListener('click', outside)
     document.addEventListener('pointerdown', closeTullowProjects)
     const observer = new IntersectionObserver(entries => {
@@ -185,11 +150,7 @@ export default function App() {
     }, { threshold: .12 })
     document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el))
     return () => {
-      motion.removeEventListener('change', syncPointer)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('pointermove', onPointer)
-      window.removeEventListener('blur', hide)
-      document.documentElement.removeEventListener('pointerleave', hide)
       document.removeEventListener('click', outside)
       document.removeEventListener('pointerdown', closeTullowProjects)
       observer.disconnect()
@@ -197,14 +158,12 @@ export default function App() {
   }, [])
 
   return <div id="top" data-theme={theme} tabIndex={-1} className="relative min-h-screen bg-[#111315] text-[#F1F0EA]">
-    <a href="#main" className="sr-only fixed top-2 left-2 z-60 rounded-lg bg-[#c7aaff] p-3 text-[#100b1c] focus:not-sr-only">Skip to content</a>
-    <div ref={spotlight} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-10 opacity-0"><div className="size-[480px] -translate-1/2 rounded-full bg-[radial-gradient(circle,#E6AD5518,transparent_66%)]"/></div>
-    <div ref={cursor} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-60 opacity-0"><div className="size-6 -translate-1/2 rounded-full border border-[#E6AD55]/65 shadow-[0_0_14px_#E6AD555c]"/></div>
-    <header className="sticky top-0 z-30 border-b border-[#272132] bg-[#0d0a17]/90 backdrop-blur-xl">
+    <a href="#main" className="sr-only fixed top-2 left-2 z-60 rounded-lg bg-[#E6AD55] p-3 text-[#171A1B] focus:not-sr-only">Skip to content</a>
+    <header className="sticky top-0 z-30">
       <nav aria-label="Main navigation" className={`${container} flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2`}>
-        <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 rounded-md font-display text-[16px] font-bold tracking-tight hover:text-[#d1b7ff]">
-          <span className="grid size-9 place-items-center rounded-lg border border-[#614291] bg-[#201334] text-[#be9bff]"><Mark/></span>
-          Pipeline<span className="-ml-[6px] text-[#bd98ff]">folio</span>
+        <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 font-display text-[16px] font-bold tracking-tight hover:text-[#E6AD55]">
+          <span className="grid size-9 place-items-center rounded-md border border-[var(--atelier-line)] bg-[var(--atelier-glass)] text-[var(--atelier-accent)]"><Mark/></span>
+          Pipeline<span className="-ml-[6px] text-[var(--atelier-accent)]">folio</span>
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
           <a href="#top" className={`${focusNav} hidden sm:inline-flex`}>Home</a>
@@ -215,38 +174,37 @@ export default function App() {
             }
           }}>
             <summary className={`${focusNav} cursor-pointer list-none gap-1.5 [&::-webkit-details-marker]:hidden`}>Projects<span className="transition group-open:rotate-180"><Icon name="down" size={14}/></span></summary>
-            <div className="absolute top-full right-0 mt-2 w-44 rounded-lg border border-[#423454] bg-[#171222] p-1.5 shadow-xl">
+            <div className="absolute top-full right-0 mt-2 w-44 rounded-lg border border-[var(--atelier-line)] bg-[var(--atelier-glass-strong)] p-1.5 shadow-xl backdrop-blur-2xl">
               {filters.map(item => <a key={item} href="#projects" onClick={() => {
                 setFilter(item)
                 if (dropdown.current) dropdown.current.open = false
                 section.current?.focus({ preventScroll: true })
-              }} className={`flex min-h-11 items-center rounded-md px-3 text-sm transition hover:bg-[#2b1d40] ${item === filter ? 'text-[#d7baff]' : 'text-[#eee7fa]'}`}>{item}</a>)}
+              }} className={`flex min-h-11 items-center rounded-md px-3 text-sm transition hover:bg-white/10 ${item === filter ? 'text-[var(--atelier-accent)]' : 'text-[var(--atelier-ink)]'}`}>{item}</a>)}
             </div>
           </details>
           <a href="#skills" className={focusNav}>Skills</a>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => setPreference(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={preference === 'system' ? 'Following system theme' : 'Manual theme preference'} className="grid size-10 place-items-center rounded-lg border border-white/15 bg-white/8 text-[#E6AD55] backdrop-blur-2xl transition hover:border-[#E6AD55]"><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17}/></button>
-          <a href="#contact" className="hidden min-h-11 items-center gap-2 rounded-lg border border-[#5B4A32] bg-[#29231A]/80 px-3 text-sm font-semibold text-[#F1D2A0] backdrop-blur-2xl transition hover:border-[#E6AD55] sm:inline-flex"><Icon name="mail" size={16}/> Contact</a>
+          <a href="#contact" className="hidden min-h-11 items-center gap-2 rounded-md border border-[var(--atelier-line)] bg-[var(--atelier-glass)] px-3 text-sm font-semibold text-[var(--atelier-ink)] backdrop-blur-2xl transition hover:border-[var(--atelier-accent)] sm:inline-flex"><Icon name="mail" size={16}/> Contact</a>
         </div>
       </nav>
     </header>
     <main id="main" tabIndex={-1}>
-      <section aria-labelledby="hero-heading" className="relative isolate border-b border-[#272033] bg-[radial-gradient(ellipse_at_73%_46%,#1b1034_0%,#100b1d_38%,#0b0913_76%)]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,#ab80ef60_.7px,transparent_1px)] bg-[size:20px_20px] opacity-35 [mask-image:linear-gradient(90deg,transparent_10%,#000_58%,transparent_100%)]"/>
+      <section aria-labelledby="hero-heading" className="relative isolate border-b border-[var(--atelier-line)] bg-[radial-gradient(ellipse_at_73%_46%,#28251F_0%,#171A1B_42%,#111315_78%)]">
         <div className={`${container} grid min-h-[485px] items-center gap-5 pt-12 pb-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-0 lg:py-14`}>
           <div className="relative z-10">
-            <p className={`${kicker} inline-flex min-h-8 items-center gap-2 rounded-full border border-[#4b3566] bg-[#1c122c] px-3 text-[#d5b7ff]`}><span className="size-1.5 rounded-full bg-[#bb93ff] shadow-[0_0_9px_#c387ff]"/> Data Engineer · Analytics Engineer</p>
+            <p className={`${kicker} text-[var(--atelier-accent)]`}>Data Engineer · Analytics Engineer</p>
             <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">Hubert<br/><span className="bg-[linear-gradient(100deg,#E6AD55_5%,#C68A3D_48%,#9CCBD6_105%)] bg-clip-text text-transparent">Nkrumah.</span></h1>
-            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">I am an engineering graduate with experience in well engineering, fuel supply operations and technical problem-solving. I build dashboards, automate workflows and develop data engineering projects that turn operational data into useful decisions.</p>
+            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">Petrochemical Engineering graduate with experience in well engineering and fuel supply operations. I build data pipelines, dashboards and workflow automations that help teams make better operational decisions.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <MagneticLink href="#projects">Explore projects <Icon name="arrow" size={17}/></MagneticLink>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[740px] lg:scale-[1.03]">
-            <div className="absolute top-[5%] right-1.5 flex items-center gap-2 rounded-full border border-[#28504e] bg-[#0d2026]/90 px-2.5 py-1 font-mono text-xs text-[#8ff4df] sm:right-3"><span className="size-1.5 rounded-full bg-[#67ebd0] shadow-[0_0_8px_#66ffdc]"/> DATA PIPELINE</div>
+            <div className="absolute top-[5%] right-1.5 flex items-center gap-2 rounded-full border border-[#45636A] bg-[#172629]/90 px-2.5 py-1 font-mono text-xs text-[#9CCBD6] sm:right-3"><span className="size-1.5 rounded-full bg-[#9CCBD6]"/> DATA PIPELINE</div>
             <PipelineArt playing={pipelinePlaying}/>
-            <div aria-hidden="true" className="-mt-[5%] mb-3 flex justify-around gap-1 font-mono text-xs text-[#d1baf2] lg:hidden"><span>01 / Raw data</span><span>02 / Process</span><span className="text-[#8ff2e0]">03 / Insights</span></div>
+            <div aria-hidden="true" className="-mt-[5%] mb-3 flex justify-around gap-1 font-mono text-xs text-[#A5A9A8] lg:hidden"><span>Raw data</span><span>Process</span><span className="text-[#9CCBD6]">Insights</span></div>
             <div className="flex justify-end lg:absolute lg:right-2 lg:bottom-0">
               <button type="button" onClick={() => setPipelinePlaying(v => !v)} className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#3e304f] bg-[#171023]/95 px-3 text-sm text-[#e4d7f5] transition hover:border-[#a77de3] motion-safe:inline-flex">
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">{pipelinePlaying ? <path d="M6 3v10m4-10v10"/> : <path d="m6 3 6 5-6 5Z"/>}</svg>
@@ -260,7 +218,7 @@ export default function App() {
       <section id="projects" ref={section} tabIndex={-1} aria-labelledby="projects-heading" className={`${container} scroll-mt-32 py-11 sm:py-13`}>
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className={`${kicker} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 01 / Selected work</p>
+            
             <h2 id="projects-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">The Project Library</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore six data engineering projects, their scope, status and technologies.</p>
           </div>
@@ -284,7 +242,7 @@ export default function App() {
 
       <section id="experience" aria-labelledby="experience-heading" className={`${container} scroll-mt-28 py-11 sm:py-13`}>
         <div className="mb-6">
-          <p className={`${kicker} flex items-center gap-2 text-[#c6a5ff]`}><span className="h-px w-6 bg-[#ad83ef]"/> 02 / Experience</p>
+          
           <h2 id="experience-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Where I’ve worked</h2>
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Experience across well engineering, fuel supply operations and security operations.</p>
         </div>
@@ -300,9 +258,9 @@ export default function App() {
 
       <SkillsGalaxy/>
 
-      <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 border-t border-[#2d253a] bg-[#100c19]">
+      <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 border-t border-[var(--atelier-line)] bg-[var(--atelier-glass)]">
         <div className={`${container} flex flex-col justify-between gap-5 py-10 sm:flex-row sm:items-center`}>
-          <div><p className={`${kicker} text-[#c6a5ff]`}>04 / Contact</p><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
+          <div><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
           <div className="flex flex-wrap gap-3"><MagneticLink href="mailto:hubertlewellyn77@gmail.com" secondary><Icon name="mail" size={17}/> Email <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://linkedin.com/in/hubert-l-nkrumah" secondary>LinkedIn <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://github.com/Demigod-88" secondary><Icon name="code" size={17}/> GitHub <Icon name="out" size={14}/></MagneticLink></div>
         </div>
       </section>
@@ -310,7 +268,7 @@ export default function App() {
     <footer className="border-t border-[#292235]">
       <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#bfb5d0]`}><span>Hubert Nkrumah · Data Engineering</span><span>Engineering, operations and data</span></div>
     </footer>
-    {scrolled && <a href="#top" aria-label="Back to top" className="fixed right-4 bottom-4 z-20 grid size-12 place-items-center rounded-xl border border-[#7652ad] bg-[#211539]/95 text-[#e7d3ff] shadow-lg backdrop-blur transition hover:bg-[#3c2464] sm:right-7 sm:bottom-7"><Icon name="up"/></a>}
+    {scrolled && <a href="#top" aria-label="Back to top" className="fixed right-4 bottom-4 z-20 grid size-11 place-items-center rounded-md border border-[var(--atelier-line)] bg-[var(--atelier-glass-strong)] text-[var(--atelier-accent)] shadow-lg backdrop-blur-2xl transition hover:border-[var(--atelier-accent)] sm:right-7 sm:bottom-7"><Icon name="up"/></a>}
     {project && <ProjectDialog project={project} close={() => {
       setProject(null)
       requestAnimationFrame(() => bookTrigger.current?.focus({ preventScroll: true }))
