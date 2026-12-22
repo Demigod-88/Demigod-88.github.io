@@ -125,7 +125,7 @@ export default function App() {
       return saved === 'dark' || saved === 'light' ? saved : 'system'
     } catch { return 'system' }
   })
-  const [systemTheme, setSystemTheme] = useState<'dark' | 'light>(() => matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  const [systemTheme, setSystemTheme] = useState<'dark' | 'light'>(() => matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
   const theme = preference === 'system' ? systemTheme : preference
   useEffect(() => {
     const media = matchMedia('(prefers-color-scheme: light)')
