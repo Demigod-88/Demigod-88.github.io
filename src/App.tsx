@@ -198,8 +198,8 @@ export default function App() {
 
   return <div id="top" data-theme={theme} tabIndex={-1} className="relative min-h-screen bg-[#111315] text-[#F1F0EA]">
     <a href="#main" className="sr-only fixed top-2 left-2 z-60 rounded-lg bg-[#c7aaff] p-3 text-[#100b1c] focus:not-sr-only">Skip to content</a>
-    <div ref={spotlight} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-10 opacity-0"><div className="size-[480px] -translate-1/2 rounded-full bg-[radial-gradient(circle,#a058ff15,transparent_66%)]"/></div>
-    <div ref={cursor} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-60 opacity-0"><div className="size-6 -translate-1/2 rounded-full border border-[#c6a0ff]/65 shadow-[0_0_14px_#a96aff5c]"/></div>
+    <div ref={spotlight} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-10 opacity-0"><div className="size-[480px] -translate-1/2 rounded-full bg-[radial-gradient(circle,#E6AD5518,transparent_66%)]"/></div>
+    <div ref={cursor} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-60 opacity-0"><div className="size-6 -translate-1/2 rounded-full border border-[#E6AD55]/65 shadow-[0_0_14px_#E6AD555c]"/></div>
     <header className="sticky top-0 z-30 border-b border-[#272132] bg-[#0d0a17]/90 backdrop-blur-xl">
       <nav aria-label="Main navigation" className={`${container} flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2`}>
         <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 rounded-md font-display text-[16px] font-bold tracking-tight hover:text-[#d1b7ff]">
@@ -237,7 +237,7 @@ export default function App() {
         <div className={`${container} grid min-h-[485px] items-center gap-5 pt-12 pb-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-0 lg:py-14`}>
           <div className="relative z-10">
             <p className={`${kicker} inline-flex min-h-8 items-center gap-2 rounded-full border border-[#4b3566] bg-[#1c122c] px-3 text-[#d5b7ff]`}><span className="size-1.5 rounded-full bg-[#bb93ff] shadow-[0_0_9px_#c387ff]"/> Data Engineer · Analytics Engineer</p>
-            <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">Hubert<br/><span className="bg-[linear-gradient(100deg,#d0aaff_5%,#ae83ff_48%,#75efdb_105%)] bg-clip-text text-transparent">Nkrumah.</span></h1>
+            <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">Hubert<br/><span className="bg-[linear-gradient(100deg,#E6AD55_5%,#C68A3D_48%,#9CCBD6_105%)] bg-clip-text text-transparent">Nkrumah.</span></h1>
             <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">I am an engineering graduate with experience in well engineering, fuel supply operations and technical problem-solving. I build dashboards, automate workflows and develop data engineering projects that turn operational data into useful decisions.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <MagneticLink href="#projects">Explore projects <Icon name="arrow" size={17}/></MagneticLink>
