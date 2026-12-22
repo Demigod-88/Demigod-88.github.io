@@ -22,11 +22,11 @@
 @keyframes morph-data {
   0%, 6% { opacity: 0; translate: var(--start); }
   12% { opacity: .85; translate: var(--start); }
-  22% { opacity: 1; translate: var(--entry); fill: #dcc6ff; }
-  40% { opacity: .95; translate: var(--middle); fill: #bb8dff; }
-  58% { opacity: .95; translate: var(--exit); fill: #80f7dd; }
-  72%, 78% { opacity: 1; translate: var(--end); fill: #baffee; }
-  86%, 100% { opacity: 0; translate: var(--end); fill: #baffee; }
+  22% { opacity: 1; translate: var(--entry); fill: #E6AD55; }
+  40% { opacity: .95; translate: var(--middle); fill: #C68A3D; }
+  58% { opacity: .95; translate: var(--exit); fill: #9CCBD6; }
+  72%, 78% { opacity: 1; translate: var(--end); fill: #D5EEF0; }
+  86%, 100% { opacity: 0; translate: var(--end); fill: #D5EEF0; }
 }
 
 @keyframes resolve-chart {
