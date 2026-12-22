@@ -96,28 +96,28 @@ export function PipelineArt({ playing }: { playing: boolean }) {
   const playState = { animationPlayState: playing ? 'running' : 'paused' } as const
   return <svg viewBox="0 0 720 387" role="img" aria-label="Scattered data documents flow through a violet processing tunnel and emerge as a dashboard." className="h-full w-full">
     <defs>
-      <linearGradient id="channel" x1="0%" x2="100%" y1="0%" y2="0%"><stop stopColor="#6327d1" stopOpacity=".32"/><stop offset=".52" stopColor="#a076ff" stopOpacity=".17"/><stop offset="1" stopColor="#5bffe0" stopOpacity=".13"/></linearGradient>
-      <linearGradient id="edges"><stop stopColor="#9f75ff"/><stop offset=".68" stopColor="#734acf"/><stop offset="1" stopColor="#63ead9"/></linearGradient>
-      <linearGradient id="document" x2="1" y2="1"><stop stopColor="#2b1951"/><stop offset="1" stopColor="#100b20"/></linearGradient>
-      <linearGradient id="screen" x2="1" y2="1"><stop stopColor="#142b3a"/><stop offset="1" stopColor="#101222"/></linearGradient>
-      <linearGradient id="chart" x2="0" y2="1"><stop stopColor="#58efd5" stopOpacity=".28"/><stop offset="1" stopColor="#58efd5" stopOpacity="0"/></linearGradient>
-      <radialGradient id="aura"><stop stopColor="#5c2ab9" stopOpacity=".32"/><stop offset="1" stopColor="#5c2ab9" stopOpacity="0"/></radialGradient>
-      <radialGradient id="outAura"><stop stopColor="#2df6d4" stopOpacity=".20"/><stop offset="1" stopColor="#2df6d4" stopOpacity="0"/></radialGradient>
-      <pattern id="dotgrid" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#b38eff"/></pattern>
+      <linearGradient id="channel" x1="0%" x2="100%" y1="0%" y2="0%"><stop stopColor="#9A641D" stopOpacity=".32"/><stop offset=".52" stopColor="#E6AD55" stopOpacity=".17"/><stop offset="1" stopColor="#9CCBD6" stopOpacity=".13"/></linearGradient>
+      <linearGradient id="edges"><stop stopColor="#E6AD55"/><stop offset=".68" stopColor="#B77B2D"/><stop offset="1" stopColor="#9CCBD6"/></linearGradient>
+      <linearGradient id="document" x2="1" y2="1"><stop stopColor="#34302A"/><stop offset="1" stopColor="#171A1B"/></linearGradient>
+      <linearGradient id="screen" x2="1" y2="1"><stop stopColor="#26383B"/><stop offset="1" stopColor="#171A1B"/></linearGradient>
+      <linearGradient id="chart" x2="0" y2="1"><stop stopColor="#E6AD55" stopOpacity=".28"/><stop offset="1" stopColor="#E6AD55" stopOpacity="0"/></linearGradient>
+      <radialGradient id="aura"><stop stopColor="#8B5A1A" stopOpacity=".32"/><stop offset="1" stopColor="#8B5A1A" stopOpacity="0"/></radialGradient>
+      <radialGradient id="outAura"><stop stopColor="#9CCBD6" stopOpacity=".20"/><stop offset="1" stopColor="#9CCBD6" stopOpacity="0"/></radialGradient>
+      <pattern id="dotgrid" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#E6AD55"/></pattern>
       <filter id="neon" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <ellipse cx="323" cy="189" rx="235" ry="171" fill="url(#aura)"/>
     <ellipse cx="567" cy="186" rx="150" ry="127" fill="url(#outAura)"/>
-    {rows.map(([x,y],i) => <circle key={i} cx={x} cy={y} r={i % 7 === 0 ? 1.3 : .7} fill={i % 6 ? '#8055c9' : '#67dbc8'} opacity={(1 - (y - 207) / 155) * (i % 7 === 0 ? .48 : .24)}/>)}
-    <g fill="none" stroke="#8157cf" strokeWidth=".7" opacity=".35">
+    {rows.map(([x,y],i) => <circle key={i} cx={x} cy={y} r={i % 7 === 0 ? 1.3 : .7} fill={i % 6 ? '#A66B18' : '#9CCBD6'} opacity={(1 - (y - 207) / 155) * (i % 7 === 0 ? .48 : .24)}/>)}
+    <g fill="none" stroke="#A66B18" strokeWidth=".7" opacity=".35">
       <path d="M26 202H612 M54 170H638 M78 139H604" strokeDasharray="2 8"/>
       <path d="M56 299H652 M114 326H575" opacity=".28"/>
     </g>
     <path d="M254 85 L506 117 A22 51 0 0 1 506 219 L254 269 A34 92 0 0 0 254 85Z" fill="url(#channel)"/>
     {[-1, -.77, -.46, 0, .46, .77, 1].map((s, i) => <path key={s} d={`M${254 + Math.sqrt(1-s*s)*34} ${177 + s*92} L${506 + Math.sqrt(1-s*s)*22} ${168 + s*51}`} stroke="url(#edges)" opacity={i === 0 || i === 6 ? '.62' : '.3'} strokeWidth={i === 0 || i === 6 ? '1.2' : '.65'} strokeDasharray={i === 3 ? '3 5' : undefined}/>)}
     {rings.map(({ x, y, rx, ry }, i) => <g key={x}>
-      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={i > 6 ? '#5ef8de' : '#aa80ff'} strokeWidth={i === 0 || i === 8 ? 1.65 : .85} opacity={i === 0 || i === 8 ? .9 : .43} filter={i === 0 || i === 8 ? 'url(#neon)' : undefined}/>
-      {i === 0 && <ellipse cx={x-7} cy={y} rx={rx+5} ry={ry+7} fill="none" stroke="#8e58ff" opacity=".38" strokeDasharray="2 4"/>}
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={i > 6 ? '#9CCBD6' : '#E6AD55'} strokeWidth={i === 0 || i === 8 ? 1.65 : .85} opacity={i === 0 || i === 8 ? .9 : .43} filter={i === 0 || i === 8 ? 'url(#neon)' : undefined}/>
+      {i === 0 && <ellipse cx={x-7} cy={y} rx={rx+5} ry={ry+7} fill="none" stroke="#E6AD55" opacity=".38" strokeDasharray="2 4"/>}
     </g>)}
     <g className="animate-[matrix-in_1.6s_ease-out_both]">
       {docs.map(({x, y, scale}, i) => <g key={x+y} transform={`translate(${x} ${y}) scale(${scale}) skewY(-12)`}>
@@ -129,7 +129,7 @@ export function PipelineArt({ playing }: { playing: boolean }) {
     {Array.from({ length: 72 }, (_, i) => {
       const x = 132 + (i * 71 % 434)
       const y = 175 + ((i * 47 % 101) - 50) * (x < 230 ? 1.55 : .69)
-      return <circle key={i} cx={x} cy={y} r={i % 9 === 0 ? 1.7 : .88} fill={x > 475 ? '#77ffe7' : '#b28aff'}
+      return <circle key={i} cx={x} cy={y} r={i % 9 === 0 ? 1.7 : .88} fill={x > 475 ? '#9CCBD6' : '#E6AD55'}
         opacity={.12 + i % 7 / 22} filter={i % 9 === 0 ? 'url(#neon)' : undefined}/>
     })}
     <g className="motion-safe:animate-[feed-sheet_7.2s_linear_infinite]" style={playState}>
@@ -144,16 +144,16 @@ export function PipelineArt({ playing }: { playing: boolean }) {
       <circle cx="10" cy="10" r="2" fill="#68f2db"/><circle cx="17" cy="10" r="1.7" fill="#3c918d"/><circle cx="24" cy="10" r="1.7" fill="#3c918d"/>
       <path d="M100 10H134" stroke="#519d9d" strokeDasharray="3 3"/>
       <path d="M13 41H133 M13 55H133 M13 69H133 M13 83H133 M13 97H133 M15 36V97" stroke="#62cfca" strokeOpacity=".2" strokeWidth=".7"/>
-      <path d={chartPath} fill="none" stroke="#73ffe5" strokeOpacity=".2" strokeWidth="1" strokeDasharray="2 4"/>
+      <path d={chartPath} fill="none" stroke="#E6AD55" strokeOpacity=".2" strokeWidth="1" strokeDasharray="2 4"/>
       <g className="motion-safe:animate-[resolve-chart_7.2s_linear_infinite]" style={playState}>
         <path d={`${chartPath}V97H15Z`} fill="url(#chart)"/>
-        <path d={chartPath} fill="none" stroke="#73ffe5" strokeWidth="1.6" filter="url(#neon)"/>
-        {[[31,76],[61,59],[92,48],[126,34]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="2.1" fill="#a9fff0"/>)}
+        <path d={chartPath} fill="none" stroke="#E6AD55" strokeWidth="1.6" filter="url(#neon)"/>
+        {[[31,76],[61,59],[92,48],[126,34]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="2.1" fill="#F4D9A8"/>)}
       </g>
       <path d="M14 109H47 M57 109H77 M91 109H131" stroke="#59e8cf" strokeOpacity=".52" strokeDasharray="4 3"/>
     </g>
     <g className="motion-reduce:hidden">
-      {morphDots.map((point, i) => <circle key={i} r={i % 8 === 0 ? 2 : 1.14} fill="#dcc6ff"
+      {morphDots.map((point, i) => <circle key={i} r={i % 8 === 0 ? 2 : 1.14} fill="#F1D2A0"
         className="animate-[morph-data_7.2s_linear_infinite]"
         style={{ ...point, ...playState, animationDelay: `${(i % 9) * 26}ms`, opacity: 0 }} />)}
     </g>
