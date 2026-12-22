@@ -76,7 +76,7 @@ function Orbit({ members, active, select, playing }: { members: Skill[]; active:
 
   return <div ref={frame} className="relative isolate h-[300px] overflow-hidden rounded-xl border border-[var(--atelier-line)] bg-[radial-gradient(ellipse_at_center,#273034_0%,#171C1E_44%,#111315_80%)] sm:h-[380px]">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(#9CCBD610_1px,transparent_1px),linear-gradient(90deg,#9CCBD610_1px,transparent_1px)] bg-[size:26px_26px] [mask-image:radial-gradient(ellipse,#000,transparent_86%)]"/>
-    <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-xs text-[#E6AD55]"><span className="size-1.5 rounded-full bg-[#E6AD55] shadow-[0_0_12px_#E6AD55]"/> H / ORBITAL MAP</div>
+    <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-xs text-[#E6AD55]"><span className="size-1.5 rounded-full bg-[#E6AD55] shadow-[0_0_12px_#E6AD55]"/> TOOLS IN ORBIT</div>
     <div className="absolute right-4 bottom-4 font-mono text-xs text-[#A5A9A8]">{String(members.length).padStart(2, '0')} IN ORBIT</div>
     <svg aria-hidden="true" viewBox="0 0 600 360" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full">
       {Array.from({ length: 78 }, (_, i) => <circle key={i} cx={18 + i * 173 % 568} cy={16 + i * 89 % 328} r={i % 8 === 0 ? 1.45 : .7} fill={i % 7 ? '#E6AD55' : '#9CCBD6'} opacity={.15 + i % 5 / 10}/>)}
@@ -86,7 +86,7 @@ function Orbit({ members, active, select, playing }: { members: Skill[]; active:
       </g>)}
       <path d="M300 97v28m0 110v28m-83-83h28m110 0h28" stroke="#9CCBD6" strokeOpacity=".46" strokeDasharray="2 4"/>
     </svg>
-    <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full border border-[#E6AD55] bg-[radial-gradient(circle_at_35%_30%,#8B5A1A,#38215d_64%,#171A1B)] font-display text-[30px] font-bold text-[#F1F0EA] shadow-[0_0_30px_#E6AD5530,0_0_0_8px_#E6AD5514,inset_0_0_15px_#9CCBD650] sm:size-20 sm:text-4xl">H<span className="absolute top-2 left-3 font-mono text-xs font-normal text-[#F1F0EA] sm:top-2.5 sm:left-4">1</span></div>
+    <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full border border-[#E6AD55] bg-[radial-gradient(circle_at_35%_30%,#8B5A1A,#252B2D_64%,#171A1B)] font-display text-[30px] font-bold text-[#F1F0EA] shadow-[0_0_30px_#E6AD5530,0_0_0_8px_#E6AD5514,inset_0_0_15px_#9CCBD650] sm:size-20 sm:text-4xl">H<span className="absolute top-2 left-3 font-mono text-xs font-normal text-[#F1F0EA] sm:top-2.5 sm:left-4">1</span></div>
     {members.map((skill, index) => {
       const { x, y } = orbitPoint(index, members.length, elapsed.current)
       const selected = active === skill
@@ -121,7 +121,7 @@ export default function SkillsGalaxy() {
   return <section id="skills" aria-labelledby="skills-heading" className="mx-auto w-full max-w-[1376px] scroll-mt-32 px-5 pb-13 sm:px-9 lg:px-14">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className={`${mono} flex items-center gap-2 text-[#E6AD55]`}><span className="h-px w-6 bg-[#E6AD55]"/> 03 / Technical toolkit</p>
+        <p className={`${mono} text-[#E6AD55]`}>Technical toolkit</p>
         <h2 id="skills-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Skills Galaxy</h2>
         <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore the data and analytics engineering stack. Select an orbiting tool or find it in the index below.</p>
       </div>
@@ -132,7 +132,7 @@ export default function SkillsGalaxy() {
     <div data-reveal className="rounded-2xl border border-[var(--atelier-line)] bg-[var(--atelier-glass-strong)] p-3 sm:p-4">
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.47fr)]">
         <Orbit members={inOrbit} active={active} select={setActive} playing={playing}/>
-        <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-[#3c2e55] bg-[rgba(27,32,35,.52)] p-4 sm:p-5 backdrop-blur-xl">
+        <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
           <div aria-live="polite" className="min-h-43 border-b border-[var(--atelier-line)] pb-4">
             <p className={`${mono} text-[#E6AD55]`}>{active.group} / Selected tool</p>
             <div className="mt-3 flex items-center gap-3"><Badge key={active.name} skill={active} large/><h3 className="font-display text-2xl leading-tight font-bold">{active.name}</h3></div>
