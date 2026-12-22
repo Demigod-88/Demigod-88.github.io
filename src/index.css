@@ -75,3 +75,47 @@
     }
   }
 }
+
+/* Graphite Atelier: shared theme surfaces and accessible glass. */
+:root {
+  --atelier-page: #111315;
+  --atelier-surface: #1B2023;
+  --atelier-raised: #252D30;
+  --atelier-glass: rgba(27, 32, 35, .78);
+  --atelier-line: rgba(190, 199, 198, .17);
+  --atelier-ink: #F1F0EA;
+  --atelier-muted: #A5A9A8;
+  --atelier-accent: #E6AD55;
+  --atelier-ice: #9CCBD6;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --atelier-page: #F3F1EB;
+  --atelier-surface: #FFFFFF;
+  --atelier-raised: #EAE8E1;
+  --atelier-glass: rgba(255, 255, 255, .82);
+  --atelier-line: rgba(34, 38, 41, .14);
+  --atelier-ink: #222629;
+  --atelier-muted: #626B6D;
+  --atelier-accent: #986015;
+  --atelier-ice: #397B8B;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+html { background: var(--atelier-page); color: var(--atelier-ink); transition: background-color .25s ease, color .25s ease; }
+#top { background: var(--atelier-page) !important; color: var(--atelier-ink); transition: background-color .25s ease, color .25s ease; }
+#top header { background: var(--atelier-glass) !important; border-color: var(--atelier-line) !important; backdrop-filter: blur(26px) saturate(155%); -webkit-backdrop-filter: blur(26px) saturate(155%); box-shadow: 0 10px 35px rgba(0,0,0,.08); }
+#top [class*="rounded-xl"][class*="border"], #top [class*="rounded-2xl"][class*="border"], #top [class*="rounded-lg"][class*="border"] { backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+#top button:focus-visible, #top a:focus-visible { outline-color: var(--atelier-accent); }
+:root[data-theme="light"] #top section { border-color: var(--atelier-line) !important; }
+:root[data-theme="light"] #top [class*="bg-[#"] { background-color: var(--atelier-surface) !important; }
+:root[data-theme="light"] #top [class*="border-[#"] { border-color: var(--atelier-line) !important; }
+:root[data-theme="light"] #top [class*="text-[#f"], :root[data-theme="light"] #top [class*="text-[#e"], :root[data-theme="light"] #top [class*="text-[#d"], :root[data-theme="light"] #top [class*="text-[#c"], :root[data-theme="light"] #top [class*="text-[#b"] { color: var(--atelier-ink) !important; }
+:root[data-theme="light"] #top [class*="text-[#a"], :root[data-theme="light"] #top [class*="text-[#9"], :root[data-theme="light"] #top [class*="text-[#8"], :root[data-theme="light"] #top [class*="text-[#7"] { color: var(--atelier-muted) !important; }
+:root[data-theme="light"] #top [class*="bg-[radial-gradient"], :root[data-theme="light"] #top [class*="bg-[linear-gradient"] { background-image: none !important; }
+:root[data-theme="light"] #top main > section:first-child { background: radial-gradient(ellipse at 72% 44%, #E7E2D7 0%, #F3F1EB 66%) !important; }
+:root[data-theme="light"] #top #skills [class*="bg-[radial-gradient"] { background: radial-gradient(ellipse at center, #E5E0D5 0%, #F7F6F2 76%) !important; }
+:root[data-theme="light"] #top dialog { background: #FFFFFF; color: #222629; border-color: var(--atelier-line); }
+:root[data-theme="light"] #top dialog p, :root[data-theme="light"] #top dialog h3, :root[data-theme="light"] #top dialog li { color: #42494B; }
+@media (prefers-reduced-motion: reduce) {
+  html, #top { transition: none; }
+}
