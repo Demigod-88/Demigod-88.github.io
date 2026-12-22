@@ -7,7 +7,7 @@ export const skills: Skill[] = [
   { name: 'Python', group: 'Core', logo: 'python', color: '#ffd552', use: 'Use Python for programming and data work.', level: 'Advanced', featured: true },
   { name: 'SQL', group: 'Core', logo: 'sql', color: '#aebcff', use: 'Query, join and transform relational data.', level: 'Intermediate', featured: true },
   { name: 'PostgreSQL', group: 'Core', logo: 'postgresql', color: '#80bbf0', use: 'Work with relational databases and SQL.', level: 'Intermediate', featured: true },
-  { name: 'Git', group: 'Core', logo: 'git', color: '#ff967e', use: 'Track and manage changes to project code.', level: 'Not assessed' },
+  { name: 'Microsoft Forms', group: 'Analytics', logo: 'microsoft', color: '#80baff', use: 'Support structured operational data capture.', level: 'Advanced' },
   { name: 'Apache Kafka', group: 'Pipelines', logo: 'apachekafka', color: '#e9e6f3', use: 'Understand event streaming and Kafka-based pipelines.', level: 'Beginner', featured: true, light: true },
   { name: 'Apache Airflow', group: 'Pipelines', logo: 'apacheairflow', color: '#8bebd5', use: 'Learn and apply workflow orchestration concepts.', level: 'Beginner', featured: true },
   { name: 'Kafka Connect', group: 'Pipelines', logo: 'apachekafka', color: '#e9e6f3', use: 'Understand connector-based data movement.', level: 'Awareness' },
