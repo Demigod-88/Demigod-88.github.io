@@ -6,9 +6,9 @@ import type { SkillGroup } from './skills'
 type Skill = typeof skills[number]
 const mono = 'font-mono text-xs font-medium tracking-[.16em] uppercase'
 const tracks = [
-  { rx: 244, ry: 86, angle: -25, color: '#b180ff', duration: 60 },
-  { rx: 239, ry: 83, angle: 25, color: '#71eddb', duration: -72 },
-  { rx: 226, ry: 111, angle: 0, color: '#759fff', duration: 81 },
+  { rx: 244, ry: 86, angle: -25, color: '#E6AD55', duration: 60 },
+  { rx: 239, ry: 83, angle: 25, color: '#9CCBD6', duration: -72 },
+  { rx: 226, ry: 111, angle: 0, color: '#C6A36C', duration: 81 },
 ]
 const featured = skills.filter(skill => skill.featured)
 const simple = { dbt: 'FF694B', snowflake: '29B5E8', bigquery: '669DF6', duckdb: 'FFF000', databricks: 'FF3621', apachebeam: 'F58220', apachesuperset: '40C2D1', greatexpectations: 'FF6310', tableau: '69A8DB' } as Record<string, string>
