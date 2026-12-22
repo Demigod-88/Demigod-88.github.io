@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     id: '02', title: 'Fallowmesh', category: 'Data Mesh Platform', status: 'Pending', art: 'mesh',
     color: '#59ebd7', dark: '#083d38', glow: '#077264', projectType: 'Simulated',
-    description: 'A simulated six-domain data mesh platform focused on shared data products, discovery, governance and reuse across business domains.',
+    description: 'A simulated six-domain data mesh platform with schema registry, master data management/entity resolution and feature-store concepts.',
     scope: ['Six-domain data mesh concept', 'Schema registry', 'Master data management and entity resolution', 'Feature-store concepts'],
     tools: [],
   },
