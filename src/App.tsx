@@ -24,7 +24,7 @@ function Mark() {
   </svg>
 }
 
-pointer effect functionsconst focusNav = 'inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-[#A5A9A8] transition hover:bg-white/8 hover:text-[#F1F0EA] sm:px-4'
+const focusNav = 'inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-[#A5A9A8] transition hover:bg-white/8 hover:text-[#F1F0EA] sm:px-4'
 const kicker = 'font-mono text-xs font-medium tracking-[.19em] uppercase'
 const container = 'mx-auto w-full max-w-[1376px] px-5 sm:px-9 lg:px-14'
 
@@ -39,11 +39,11 @@ function Book({ project, open }: { project: Project; open: () => void }) {
   const vars = { '--cover': project.dark, '--ink': project.color, '--glow': project.glow } as CSSProperties
   return <button type="button" onClick={open} 
       aria-haspopup="dialog" aria-label={`Open ${project.title}: ${project.status}`} style={vars}
-      className="group relative w-full min-w-0 cursor-pointer rounded-xl border border-[#2b243b] bg-[#11101c]/90 p-3 text-left transition duration-300 [perspective:700px] hover:border-[var(--ink)] hover:bg-[#171325] sm:p-4">
+      className="group relative w-full min-w-0 cursor-pointer rounded-xl border border-[#3A403F] bg-[#1A2022]/90 p-3 text-left transition duration-300 [perspective:700px] hover:border-[var(--ink)] hover:bg-[#202629] sm:p-4">
     <div className="relative mx-1 mt-1 mb-5 h-[196px] sm:mx-2 sm:h-[215px]">
       <div className="absolute inset-x-4 bottom-[-9px] h-5 rounded-[50%] bg-[var(--glow)] opacity-55 blur-lg transition group-hover:opacity-90"/>
       <div className="absolute inset-0 rounded-r-lg transition duration-300 motion-safe:[transform:rotateY(-8deg)] motion-safe:group-hover:[transform:translateY(-8px)_rotateX(var(--my,0deg))_rotateY(calc(-8deg_+_var(--mx,0deg)))] [transform-style:preserve-3d]">
-        <div className="absolute inset-y-1 right-[-6px] w-3 rounded-r border-y border-r border-white/20 bg-[repeating-linear-gradient(90deg,#5e536f_0px,#5e536f_1px,#303040_2px,#303040_3px)]"/>
+        <div className="absolute inset-y-1 right-[-6px] w-3 rounded-r border-y border-r border-white/20 bg-[repeating-linear-gradient(90deg,#4D5554_0px,#4D5554_1px,#242A2C_2px,#242A2C_3px)]"/>
         <div className="absolute inset-0 overflow-hidden rounded-l-sm rounded-r-lg border border-white/18 bg-[linear-gradient(145deg,var(--cover),#100f20_105%)] shadow-[0_10px_22px_#0008,inset_0_1px_0_#ffffff22]">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_56%,var(--glow),transparent_72%)] opacity-65"/>
           <div className="absolute inset-0 bg-[radial-gradient(circle,#ffffff30_.65px,transparent_.8px)] bg-[size:10px_10px] opacity-45"/>
@@ -56,11 +56,11 @@ function Book({ project, open }: { project: Project; open: () => void }) {
       </div>
     </div>
     <div className="flex items-start justify-between gap-1">
-      <div className="min-w-0"><h3 className="font-display text-[17px] font-bold leading-tight tracking-tight text-[#f5f0ff]">{project.title}</h3><p className="mt-1.5 text-sm text-[#b7aec8]">{project.category}</p></div>
-      <span className="grid size-8 shrink-0 place-items-center rounded-md border border-[#3a3149] text-[#c3afd9] transition group-hover:border-[var(--ink)] group-hover:text-[var(--ink)]"><Icon name="out" size={15}/></span>
+      <div className="min-w-0"><h3 className="font-display text-[17px] font-bold leading-tight tracking-tight text-[#F1F0EA]">{project.title}</h3><p className="mt-1.5 text-sm text-[#A5A9A8]">{project.category}</p></div>
+      <span className="grid size-8 shrink-0 place-items-center rounded-md border border-[#536064] text-[#c3afd9] transition group-hover:border-[var(--ink)] group-hover:text-[var(--ink)]"><Icon name="out" size={15}/></span>
     </div>
     <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/9 pt-3">
-      <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs ${project.status === 'Live' ? 'border-[#2b5b52] bg-[#122b28] text-[#8ff4d9]' : project.status === 'In progress' ? 'border-[#59447a] bg-[#241936] text-[#d9bbff]' : 'border-[#453e55] bg-[#221d2d] text-[#c9c1d6]'}`}><span className="size-1.5 rounded-full bg-current"/>{project.status}</span>
+      <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs ${project.status === 'Live' ? 'border-[#2b5b52] bg-[#122b28] text-[#8ff4d9]' : project.status === 'In progress' ? 'border-[#5B4A32] bg-[#29231A] text-[#F1D2A0]' : 'border-[#536064] bg-[#202629] text-[#D2D6D3]'}`}><span className="size-1.5 rounded-full bg-current"/>{project.status}</span>
     </div>
   </button>
 }
@@ -78,10 +78,10 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
     }
   }, [])
   return <dialog ref={ref} aria-labelledby="chapter-title" onCancel={e => { e.preventDefault(); close() }} onClick={e => { if (e.target === e.currentTarget) close() }}
-    className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-auto rounded-2xl border border-[#514068] bg-[#151021] p-0 text-[#f3effa] shadow-[0_24px_100px_#000b] backdrop:bg-[#080611]/85 backdrop:backdrop-blur-md">
+    className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-auto rounded-2xl border border-[#536064] bg-[#171A1B] p-0 text-[#F1F0EA] shadow-[0_24px_100px_#000b] backdrop:bg-[#111315]/85 backdrop:backdrop-blur-md">
     <div className="relative grid motion-safe:animate-[book-open_.45s_ease-out_both] sm:grid-cols-[.8fr_1.2fr]" style={{ '--ink': project.color, '--cover': project.dark } as CSSProperties}>
-      <button type="button" autoFocus onClick={close} aria-label="Close project" className="absolute top-3 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-lg border border-white/20 bg-[#1d162a] hover:bg-[#38274b]"><Icon name="close"/></button>
-      <div className="relative flex min-h-52 flex-col justify-between gap-6 overflow-hidden border-b border-white/15 bg-[radial-gradient(ellipse_at_center,var(--cover),#100c19)] p-6 text-[var(--ink)] sm:min-h-[440px] sm:border-r sm:border-b-0">
+      <button type="button" autoFocus onClick={close} aria-label="Close project" className="absolute top-3 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-lg border border-white/20 bg-[#202629] hover:bg-[#333B3D]"><Icon name="close"/></button>
+      <div className="relative flex min-h-52 flex-col justify-between gap-6 overflow-hidden border-b border-white/15 bg-[radial-gradient(ellipse_at_center,var(--cover),#111315)] p-6 text-[var(--ink)] sm:min-h-[440px] sm:border-r sm:border-b-0">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#ffffff30_.65px,transparent_.8px)] bg-[size:11px_11px] opacity-45"/>
         <p className={kicker}>Volume {project.id}</p>
         <div className="mx-auto h-28 w-32 drop-shadow-[0_0_9px_var(--ink)] sm:h-52 sm:w-48"><ParticleArt art={project.art} animate/></div>
@@ -90,12 +90,12 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
       <div className="p-6 sm:p-9 sm:pt-14">
         <p className={`${kicker} mb-3 text-[var(--ink)]`}>{project.status} / Case study preview</p>
         <h2 id="chapter-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h2>
-        <p className="mt-4 leading-relaxed text-[#c7bfd6]">{project.description}</p>
-        <h3 className="mt-6 font-mono text-sm font-medium text-[#e0d0fb]">Project scope</h3>
-        <ul className="mt-2 grid grid-cols-1 gap-2 text-sm text-[#c7bfd6] min-[390px]:grid-cols-2">
+        <p className="mt-4 leading-relaxed text-[#D2D6D3]">{project.description}</p>
+        <h3 className="mt-6 font-mono text-sm font-medium text-[#F1D2A0]">Project scope</h3>
+        <ul className="mt-2 grid grid-cols-1 gap-2 text-sm text-[#D2D6D3] min-[390px]:grid-cols-2">
           {project.scope.map((item, i) => <li key={item} className="flex items-baseline gap-2 rounded-md border border-white/10 bg-white/4 p-2"><span className="font-mono text-[var(--ink)]">0{i+1}</span>{item}</li>)}
         </ul>
-        {project.tools.length > 0 && <><h3 className="mt-5 font-mono text-sm font-medium text-[#e0d0fb]">Technologies</h3><div className="mt-2 flex flex-wrap gap-2">{project.tools.map(tool => <span className="rounded-full border border-[#514068] px-2.5 py-1 text-sm text-[#d9cdeb]" key={tool}>{tool}</span>)}</div></>}
+        {project.tools.length > 0 && <><h3 className="mt-5 font-mono text-sm font-medium text-[#F1D2A0]">Technologies</h3><div className="mt-2 flex flex-wrap gap-2">{project.tools.map(tool => <span className="rounded-full border border-[#536064] px-2.5 py-1 text-sm text-[#D2D6D3]" key={tool}>{tool}</span>)}</div></>}
       </div>
     </div>
   </dialog>
@@ -196,7 +196,7 @@ export default function App() {
           <div className="relative z-10">
             <p className={`${kicker} text-[var(--atelier-accent)]`}>Data Engineer · Analytics Engineer</p>
             <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.65rem,5.15vw,5.1rem)] font-bold leading-[1.04] tracking-[-.065em]">Hubert<br/><span className="bg-[linear-gradient(100deg,#E6AD55_5%,#C68A3D_48%,#9CCBD6_105%)] bg-clip-text text-transparent">Nkrumah.</span></h1>
-            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#bfb5d0]">Petrochemical Engineering graduate with experience in well engineering and fuel supply operations. I build data pipelines, dashboards and workflow automations that help teams make better operational decisions.</p>
+            <p className="mt-5 max-w-[390px] text-[16px] leading-[1.7] text-[#A5A9A8]">Petrochemical Engineering graduate with experience in well engineering and fuel supply operations. I build data pipelines, dashboards and workflow automations that help teams make better operational decisions.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <MagneticLink href="#projects">Explore projects <Icon name="arrow" size={17}/></MagneticLink>
             </div>
@@ -206,7 +206,7 @@ export default function App() {
             <PipelineArt playing={pipelinePlaying}/>
             <div aria-hidden="true" className="-mt-[5%] mb-3 flex justify-around gap-1 font-mono text-xs text-[#A5A9A8] lg:hidden"><span>Raw data</span><span>Process</span><span className="text-[#9CCBD6]">Insights</span></div>
             <div className="flex justify-end lg:absolute lg:right-2 lg:bottom-0">
-              <button type="button" onClick={() => setPipelinePlaying(v => !v)} className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#3e304f] bg-[#171023]/95 px-3 text-sm text-[#e4d7f5] transition hover:border-[#a77de3] motion-safe:inline-flex">
+              <button type="button" onClick={() => setPipelinePlaying(v => !v)} className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#536064] bg-[#202629]/95 px-3 text-sm text-[#D2D6D3] transition hover:border-[#E6AD55] motion-safe:inline-flex">
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">{pipelinePlaying ? <path d="M6 3v10m4-10v10"/> : <path d="m6 3 6 5-6 5Z"/>}</svg>
                 {pipelinePlaying ? 'Pause pipeline' : 'Resume pipeline'}
               </button>
@@ -220,15 +220,15 @@ export default function App() {
           <div>
             
             <h2 id="projects-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">The Project Library</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Explore six data engineering projects, their scope, status and technologies.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#A5A9A8] sm:text-base">Explore six data engineering projects, their scope, status and technologies.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <span aria-live="polite" className="font-mono text-xs tracking-widest text-[#baa9d2]">{String(visible.length).padStart(2, '0')} PROJECTS</span>
+            <span aria-live="polite" className="font-mono text-xs tracking-widest text-[#A5A9A8]">{String(visible.length).padStart(2, '0')} PROJECTS</span>
             <div className="relative">
-              <select aria-label="Filter projects by status" value={filter} onChange={e => setFilter(e.target.value)} className="min-h-11 cursor-pointer appearance-none rounded-lg border border-[#3a3049] bg-[#171220] py-2 pr-9 pl-3 text-sm text-[#e9def7] hover:border-[#a77ae3]">
+              <select aria-label="Filter projects by status" value={filter} onChange={e => setFilter(e.target.value)} className="min-h-11 cursor-pointer appearance-none rounded-lg border border-[#536064] bg-[#202629] py-2 pr-9 pl-3 text-sm text-[#F1F0EA] hover:border-[#E6AD55]">
                 {filters.map(item => <option key={item}>{item}</option>)}
               </select>
-              <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[#bf9ce9]"><Icon name="down" size={15}/></span>
+              <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[#E6AD55]"><Icon name="down" size={15}/></span>
             </div>
           </div>
         </div>
@@ -244,14 +244,14 @@ export default function App() {
         <div className="mb-6">
           
           <h2 id="experience-heading" className="mt-2 font-display text-4xl font-bold tracking-[-.045em] sm:text-[44px]">Where I’ve worked</h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#bfb5d0] sm:text-base">Experience across well engineering, fuel supply operations and security operations.</p>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#A5A9A8] sm:text-base">Experience across well engineering, fuel supply operations and security operations.</p>
         </div>
         <div className="grid gap-3" data-reveal>
-          {experience.map(item => <article key={item.id} className="overflow-hidden rounded-xl border border-[#382b4a] bg-[linear-gradient(120deg,#171122,#100d19)] p-4 sm:p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-display text-lg font-bold text-[#f3effb]">{item.role}</h3><p className="mt-1 text-sm text-[#c2b5d2]">{item.organisation}</p></div><span className="font-mono text-xs text-[#b9a8ce]">{item.period} · {item.type}</span></div>
-            <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[#c9c0d6]">{item.summary}</p>
-            <div className="mt-3 flex flex-wrap gap-2">{item.tools.map(tool => <span key={tool} className="rounded-full border border-[#514068] px-2.5 py-1 text-xs text-[#d9cdeb]">{tool}</span>)}</div>
-            {item.projects && <div ref={tullowProjects} className="mt-4"><button type="button" aria-expanded={showTullowProjects} onClick={() => setShowTullowProjects(value => !value)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#594477] bg-[#211631] px-3.5 text-sm font-semibold text-[#dfcaff] transition hover:border-[#b38bff] hover:bg-[#2b1c40]">{showTullowProjects ? 'Hide projects' : 'See projects'}<span aria-hidden="true" className={`transition-transform ${showTullowProjects ? 'rotate-180' : ''}`}><Icon name="down" size={15}/></span></button>{showTullowProjects && <div className="mt-3 grid gap-2 md:grid-cols-2">{item.projects.map(project => <div key={project.title} className="rounded-lg border border-[#3b2d4e] bg-[#130f1e] p-3.5"><div className="flex items-start justify-between gap-3"><h5 className="font-semibold leading-snug text-[#f0e8fb]">{project.title}</h5><span className="shrink-0 rounded-full border border-[#28584f] bg-[#102722] px-2 py-0.5 font-mono text-[10px] text-[#8fe7d1]">{project.status}</span></div><p className="mt-2 text-sm leading-relaxed text-[#bdb2cd]">{project.summary}</p><div className="mt-3 flex flex-wrap gap-1.5">{project.tools.map(tool => <span key={tool} className="rounded border border-[#40334f] px-2 py-0.5 text-[11px] text-[#cbbbdc]">{tool}</span>)}</div></div>)}</div>}</div>}
+          {experience.map(item => <article key={item.id} className="overflow-hidden rounded-xl border border-[#536064] bg-[linear-gradient(120deg,#1C2224,#151A1C)] p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-display text-lg font-bold text-[#F1F0EA]">{item.role}</h3><p className="mt-1 text-sm text-[#D2D6D3]">{item.organisation}</p></div><span className="font-mono text-xs text-[#A5A9A8]">{item.period} · {item.type}</span></div>
+            <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[#D2D6D3]">{item.summary}</p>
+            <div className="mt-3 flex flex-wrap gap-2">{item.tools.map(tool => <span key={tool} className="rounded-full border border-[#536064] px-2.5 py-1 text-xs text-[#D2D6D3]">{tool}</span>)}</div>
+            {item.projects && <div ref={tullowProjects} className="mt-4"><button type="button" aria-expanded={showTullowProjects} onClick={() => setShowTullowProjects(value => !value)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#5B4A32] bg-[#29231A] px-3.5 text-sm font-semibold text-[#F1D2A0] transition hover:border-[#E6AD55] hover:bg-[#3B3327]">{showTullowProjects ? 'Hide projects' : 'See projects'}<span aria-hidden="true" className={`transition-transform ${showTullowProjects ? 'rotate-180' : ''}`}><Icon name="down" size={15}/></span></button>{showTullowProjects && <div className="mt-3 grid gap-2 md:grid-cols-2">{item.projects.map(project => <div key={project.title} className="rounded-lg border border-[#536064] bg-[#171A1B] p-3.5"><div className="flex items-start justify-between gap-3"><h5 className="font-semibold leading-snug text-[#F1F0EA]">{project.title}</h5><span className="shrink-0 rounded-full border border-[#28584f] bg-[#102722] px-2 py-0.5 font-mono text-[10px] text-[#8fe7d1]">{project.status}</span></div><p className="mt-2 text-sm leading-relaxed text-[#D2D6D3]">{project.summary}</p><div className="mt-3 flex flex-wrap gap-1.5">{project.tools.map(tool => <span key={tool} className="rounded border border-[#536064] px-2 py-0.5 text-[11px] text-[#D2D6D3]">{tool}</span>)}</div></div>)}</div>}</div>}
           </article>)}
         </div>
       </section>
@@ -260,13 +260,13 @@ export default function App() {
 
       <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 border-t border-[var(--atelier-line)] bg-[var(--atelier-glass)]">
         <div className={`${container} flex flex-col justify-between gap-5 py-10 sm:flex-row sm:items-center`}>
-          <div><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#c1b7d2]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
+          <div><h2 id="contact-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Let’s talk data.</h2><p className="mt-2 text-sm text-[#A5A9A8]">Takoradi, Ghana · Open to remote and international opportunities.</p></div>
           <div className="flex flex-wrap gap-3"><MagneticLink href="mailto:hubertlewellyn77@gmail.com" secondary><Icon name="mail" size={17}/> Email <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://linkedin.com/in/hubert-l-nkrumah" secondary>LinkedIn <Icon name="out" size={14}/></MagneticLink><MagneticLink href="https://github.com/Demigod-88" secondary><Icon name="code" size={17}/> GitHub <Icon name="out" size={14}/></MagneticLink></div>
         </div>
       </section>
     </main>
-    <footer className="border-t border-[#292235]">
-      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#bfb5d0]`}><span>Hubert Nkrumah · Data Engineering</span><span>Engineering, operations and data</span></div>
+    <footer className="border-t border-[#272F31]">
+      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-[#A5A9A8]`}><span>Hubert Nkrumah · Data Engineering</span><span>Engineering, operations and data</span></div>
     </footer>
     {scrolled && <a href="#top" aria-label="Back to top" className="fixed right-4 bottom-4 z-20 grid size-11 place-items-center rounded-md border border-[var(--atelier-line)] bg-[var(--atelier-glass-strong)] text-[var(--atelier-accent)] shadow-lg backdrop-blur-2xl transition hover:border-[var(--atelier-accent)] sm:right-7 sm:bottom-7"><Icon name="up"/></a>}
     {project && <ProjectDialog project={project} close={() => {
